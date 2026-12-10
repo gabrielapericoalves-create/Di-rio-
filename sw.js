@@ -1,4 +1,4 @@
-const C='meusdias-v6';
+const C='meusdias-v9';
 const FILES=['/','/index.html','/manifest.json','/logo.svg','/icon.svg','/icon-192.png','/icon-512.png','/CrimsonText-Regular.woff','/CrimsonText-Italic.woff','/CrimsonText-SemiBold.woff','/CrimsonText-SemiBoldItalic.woff','/Montserrat.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

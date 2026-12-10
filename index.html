@@ -84,7 +84,9 @@ input,textarea{font:inherit;color:inherit}
 .verses .head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
 .verses .head i{height:1px;width:34px;background:var(--roseLine)}
 .verses .head span{font:600 8.5px var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--rose2)}
-.vq{font:italic 16px/1.5 var(--serif);color:var(--ink)}
+.tema{font:italic 22px/1.2 var(--serif);color:var(--ink);margin:-4px 0 14px}
+.vq{font:italic 16px/1.55 var(--serif);color:var(--ink)}
+.vn{font:600 8.5px var(--sans);font-style:normal;color:var(--rose2);vertical-align:super;margin:0 3px 0 1px;letter-spacing:0}
 .vref{display:block;font:600 8.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:8px 0 2px}
 .vsep{width:28px;height:1px;background:var(--roseLine);margin:14px auto}
 .vbadge{display:inline-block;font:600 7.5px var(--sans);letter-spacing:.3em;color:var(--rose2);background:var(--roseSoft);border-radius:20px;padding:4px 10px;margin-bottom:8px;text-transform:uppercase}
@@ -146,6 +148,16 @@ input,textarea{font:inherit;color:inherit}
 .g.col.open .chev{transform:rotate(-135deg);margin-top:4px}
 .mk{width:6px;height:6px;border-radius:50%;background:var(--rose);display:none}.g.col.has .mk{display:inline-block}
 .tabs.stuck{box-shadow:0 0 0 12px var(--bg2),0 14px 24px -6px rgba(90,55,68,.18)}
+mark.hl{background:#e7e4e6;color:inherit;border-radius:3px;padding:0;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}
+html.dark mark.hl{background:#4a4447}
+::highlight(gp){background-color:#efedee}
+html.dark ::highlight(gp){background-color:#433d40}
+.verses .vq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.verses .selec .vq,.verses .grf .vq{-webkit-user-select:text;user-select:text}
+@media (hover:hover) and (pointer:fine){.verses .vq{-webkit-user-select:text;user-select:text}}
+#hlb{position:absolute;z-index:70;display:flex;gap:6px;flex-wrap:wrap}
+#hlb button{font:600 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--dark);color:var(--onDark);border:0;border-radius:999px;padding:0 15px;min-height:40px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(50,29,35,.5);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#hlb button.cl{background:var(--card);color:var(--rose2);border:1px solid var(--roseLine)}
 /* ---------- PAGES ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .stats div{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
@@ -447,42 +459,161 @@ async function getChapter(book,ch){ // Almeida Revista e Atualizada (ARA) via bo
   for(const u of urls){try{const r=await fetch(u,{signal:ctl.signal});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length){clearTimeout(t);return j}}}catch(e){}}
   clearTimeout(t);throw new Error('sem versiculo');
 }
-const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/<(S|sup)>[^<]*<\/\1>/gi,'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\s+([.,;:!?])/g,'$1').replace(/\s+/g,' ').trim();
 function pick(vs,sd){const ok=vs.filter(v=>{const x=clean(v.text);return x.length>25&&x.length<320});const L=ok.length?ok:vs;return L[sd%L.length]}
+const TEMAS=[["Confiança", [["37:3-7", "3:5"], ["20:6-8", "16:20"], ["62:5-8", "29:25"]]], ["Sabedoria", [["111:7-10", "9:10"], ["90:12-14", "2:6"], ["19:7-10", "4:7"]]], ["A Palavra de Deus", [["119:9-11", "4:20"], ["119:103-105", "30:5"], ["119:97-100", "6:23"]]], ["Proteção", [["91:1-4", "18:10"], ["46:1-3", "14:26"], ["121:5-8", "2:8"]]], ["Direção", [["25:8-10", "3:6"], ["37:23-24", "16:9"], ["143:8-10", "20:24"], ["16:7-11", "4:26"]]], ["Alegria", [["16:8-11", "17:22"], ["118:21-24", "15:13"], ["30:1-5", "15:15"]]], ["Palavras", [["141:3-4", "21:23"], ["19:12-14", "15:1"], ["34:11-14", "18:21"]]], ["O coração", [["51:10-12", "4:23"], ["139:23-24", "21:2"], ["86:11-12", "23:26"]]], ["Humildade", [["131:1-3", "22:4"], ["138:6-8", "11:2"], ["147:3-6", "16:18"]]], ["Generosidade", [["37:21-25", "11:25"], ["112:5-9", "19:17"], ["41:1-3", "22:9"]]], ["Paz e descanso", [["4:6-8", "3:24"], ["23:1-3", "1:33"], ["116:7-9", "14:30"]]], ["Trabalho", [["90:16-17", "16:3"], ["128:1-2", "14:23"], ["127:1-2", "12:24"]]], ["Amizade e amor", [["133:1-3", "17:17"], ["133:1-3", "27:17"], ["15:1-3", "10:12"]]], ["Temor do Senhor", [["34:8-11", "1:7"], ["112:1-3", "14:27"], ["25:12-14", "19:23"]]], ["Perdão", [["32:1-5", "28:13"], ["103:8-12", "17:9"], ["130:3-5", "17:9"]]], ["Família", [["127:3-5", "22:6"], ["128:1-4", "31:10"], ["68:5-6", "24:3"]]], ["Integridade", [["15:1-5", "10:9"], ["25:20-21", "11:3"], ["26:1-3", "20:7"]]], ["Força e coragem", [["27:1-3", "28:1"], ["18:30-33", "24:10"], ["31:23-24", "24:5"]]], ["Paciência", [["37:7-9", "14:29"], ["37:8-11", "16:32"], ["40:1-3", "19:11"]]], ["Buscar a Deus", [["5:1-3", "8:17"], ["63:1-4", "8:34"], ["27:4-8", "8:17"]]], ["Provisão", [["23:1-3", "10:3"], ["37:25-26", "10:22"], ["34:8-10", "3:10"]]], ["Ansiedade", [["94:17-19", "12:25"], ["34:4-6", "12:25"], ["42:8-11", "17:22"]]], ["Planos e futuro", [["33:10-12", "19:21"], ["37:4-6", "16:1"], ["138:7-8", "16:9"], ["20:4-5", "16:3"]]], ["Fidelidade de Deus", [["36:5-7", "3:3"], ["100:3-5", "20:6"], ["89:1-2", "3:3"]]], ["Correção", [["94:12-15", "3:11"], ["119:67-71", "12:1"], ["141:3-5", "27:6"]]]];
+function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)}
+async function getPassage(book,ref){const[ch,r]=ref.split(':');const[a,b]=r.split('-').map(Number);const z=b||a;
+  const vs=await getChapter(book,+ch);const out=vs.filter(x=>+x.verse>=a&&+x.verse<=z).sort((x,y)=>x.verse-y.verse).map(x=>[+x.verse,clean(x.text)]);
+  if(!out.length)throw new Error('nv');return out}
 async function fetchVerses(dateStr,force){
-  const key='va_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
-  const dt=fromIso(dateStr), sd=seed(dateStr+(force?Date.now():''));
-  const out={};
-  try{ // Salmo do dia: capítulo e versículo sorteados pela data
-    const ch=(sd%150)+1;const vs=await getChapter(19,ch);const v=pick(vs,seed('s'+sd));
-    out.sl={ref:`Salmos ${ch}:${v.verse}`,text:clean(v.text),ver:'ARA'};
-  }catch(e){}
-  try{ // Provérbios: capítulo igual ao dia do mês
-    const ch=Math.min(dt.getDate(),31);const vs=await getChapter(20,ch);const v=pick(vs,sd);
-    out.pv={ref:`Provérbios ${ch}:${v.verse}`,text:clean(v.text),ver:'ARA'};
-  }catch(e){}
-  if(out.sl||out.pv){c=Object.assign({},c||{},out);LS.set(key,c)}
+  const key='vp_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
+  const dt=fromIso(dateStr); let ti=((dayNum(dt)%TEMAS.length)+TEMAS.length)%TEMAS.length, pi=seed(dateStr)%TEMAS[ti][1].length;
+  if(force){const prev=c&&c.tema;do{ti=Math.floor(Math.random()*TEMAS.length)}while(TEMAS.length>1&&TEMAS[ti][0]===prev);pi=Math.floor(Math.random()*TEMAS[ti][1].length)}
+  const [nome,pares]=TEMAS[ti],[rs,rp]=pares[pi];const out={tema:nome};
+  try{const vs=await getPassage(19,rs);out.sl={ref:'Salmos '+rs,vs,text:vs.map(x=>x[1]).join(' '),ver:'ARA'}}catch(e){}
+  try{const vs=await getPassage(20,rp);out.pv={ref:'Provérbios '+rp,vs,text:vs.map(x=>x[1]).join(' '),ver:'ARA'}}catch(e){}
+  if(out.sl||out.pv){c=out;LS.set(key,c)}
   return c;
 }
 // referências de reserva se a fonte estiver fora
 const FALL_SL=['23:1','27:1','34:8','37:5','46:1','46:10','51:10','55:22','62:1','91:1','103:2','118:24','119:105','121:2','139:14','143:8','16:11','19:14','28:7','30:5','32:8','40:1','63:1','84:11','90:12','100:4','107:1','113:3','145:18','147:3'];
 function fallbackFor(dateStr){const d=fromIso(dateStr);const sl=FALL_SL[seed(dateStr)%FALL_SL.length];return{sl:{ref:'Salmos '+sl,fb:1},pv:{ref:`Provérbios ${d.getDate()}`,fb:1,ch:1}}}
+const versoHTML=x=>x.vs&&x.vs.length>1?x.vs.map(([n,t])=>`<sup class="vn">${n}</sup>${esc(t)}`).join(' '):esc(x.text);
 function verseBlock(v,book,label){
   if(!v)return '';
-  if(v.fb)return `<span class="vbadge">${label}</span><p class="vq" style="color:var(--mute)">Sem conexão agora. Toque em “Outro versículo” para tentar de novo.</p>`;
-  return `<span class="vbadge">${label}</span><p class="vq">“${esc(v.text)}”</p><span class="vref">${v.ref} · ${v.ver||'ARA'}</span>`;
+  if(v.fb)return `<span class="vbadge">${label}</span><p class="vq" style="color:var(--mute)">Sem conexão agora. Toque em “Outro tema” para tentar de novo.</p>`;
+  return `<span class="vbadge">${label}</span><p class="vq">“${versoHTML(v)}”</p><span class="vref">${v.ref} · ${v.ver||'ARA'}</span>`;
 }
 let VV=null;
 async function renderVerses(force){
-  const box=$('#verses');
+  const box=$('#verses');if(typeof esconderB==='function')esconderB();
   box.innerHTML=`<div class="head"><i></i><span>Versículos do dia</span><i></i></div><div class="vload"></div><div class="vload" style="width:62%"></div><div class="vsep"></div><div class="vload"></div><div class="vload" style="width:70%"></div>`;
   let v=await fetchVerses(cur,force);
   const fb=fallbackFor(cur); v=Object.assign({},fb,v||{}); VV=v;
-  box.innerHTML=`<div class="head"><i></i><span>Versículos do dia</span><i></i></div>${verseBlock(v.sl,'PSA','Salmos')}<div class="vsep"></div>${verseBlock(v.pv,'PRO','Provérbios')}
-   <div class="vtools"><button id="vNew">↻ Outro versículo</button><button id="vCopy">Copiar</button></div>`;
-  $('#vNew').onclick=()=>renderVerses(true);
+  box.innerHTML=`<div class="head"><i></i><span>Versículos do dia</span><i></i></div>${v.tema?`<div class="tema">${esc(v.tema)}</div>`:''}${verseBlock(v.sl,'PSA','Salmos')}<div class="vsep"></div>${verseBlock(v.pv,'PRO','Provérbios')}
+   <div class="vtools"><button id="vNew">↻ Outro tema</button><button id="vCopy">Copiar</button></div>`;
+  $('#vNew').onclick=()=>{delete grifos[cur];salvarG();esconderB();renderVerses(true)};
+  aplicarGrifos();
   $('#vCopy').onclick=()=>{const t=[v.sl,v.pv].filter(x=>x&&x.text).map(x=>`“${x.text}” (${x.ref}, ${x.ver||'ARA'})`).join('\n\n');if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado'));else toast('Versículos indisponíveis offline')};
 }
+
+
+/* ---------- grifo nos versículos (mesma lógica do Estudo Bíblico) ---------- */
+const GK='grifos';let grifos=LS.get(GK,{});const salvarG=()=>LS.set(GK,grifos);
+const hlb=document.createElement('div');hlb.id='hlb';hlb.hidden=true;document.body.appendChild(hlb);
+const esconderB=()=>{hlb.hidden=true;hlb.innerHTML=''};
+const posB=rect=>{hlb.hidden=false;const bw=hlb.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=rect.left+rect.width/2-bw/2;x=Math.max(12,Math.min(x,vw-bw-12));
+  let y=rect.top+window.scrollY-hlb.offsetHeight-10;if(rect.top<110)y=rect.bottom+window.scrollY+10;
+  hlb.style.left=(x+window.scrollX)+'px';hlb.style.top=y+'px'};
+const VB=()=>document.getElementById('verses');
+const vqDe=n=>n&&(n.nodeType===3?n.parentElement:n).closest('.vq');
+const offs=(cont,node,off)=>{const r=document.createRange();r.setStart(cont,0);r.setEnd(node,off);return r.toString().length};
+const textos=cont=>{const w=document.createTreeWalker(cont,NodeFilter.SHOW_TEXT);const a=[];let n,pos=0;while(n=w.nextNode()){a.push([n,pos]);pos+=n.data.length}return a};
+const aplicarGrifos=()=>{const cont=VB();if(!cont)return;
+  const lista=(grifos[cur]||[]).slice().sort((x,y)=>y[0]-x[0]);
+  for(const [ini,fim] of lista){for(const [n,pos] of textos(cont).reverse()){
+    if(!vqDe(n))continue;const a=Math.max(ini,pos),b=Math.min(fim,pos+n.data.length);
+    if(a>=b||!n.data.slice(a-pos,b-pos).trim())continue;
+    const r=document.createRange();r.setStart(n,a-pos);r.setEnd(n,b-pos);
+    const m=document.createElement('mark');m.className='hl';m.dataset.g=ini+'-'+fim;r.surroundContents(m)}}};
+const regrifar=()=>{const cont=VB();if(!cont)return;cont.querySelectorAll('mark.hl').forEach(m=>m.replaceWith(...m.childNodes));cont.normalize();aplicarGrifos()};
+const soEspaco=(cont,a,b)=>{if(b<=a)return true;for(const [n,pos] of textos(cont)){const e=pos+n.data.length;if(e<=a)continue;if(pos>=b)break;
+  if(n.parentElement.closest('sup'))continue;if(/[\p{L}\p{N}]/u.test(n.data.slice(Math.max(0,a-pos),Math.min(n.data.length,b-pos))))return false}return true};
+const rangeDe=(cont,a,b)=>{const r=document.createRange();let ok=0;for(const [n,pos] of textos(cont)){const e=pos+n.data.length;
+  if(!ok&&a<=e){r.setStart(n,a-pos);ok=1}if(ok&&b<=e){r.setEnd(n,b-pos);return r}}return null};
+const textoDe=r=>{const f=r.cloneContents();f.querySelectorAll('sup').forEach(x=>x.remove());return f.textContent.replace(/\s+/g,' ').replace(/^[“"\s]+|[”"\s]+$/g,'').trim()};
+const versoEm=(q,node)=>{let v=null;for(const sp of q.querySelectorAll('sup.vn')){if(sp===node||sp.contains(node)){v=+sp.textContent;break}if(sp.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)v=+sp.textContent;else break}return v};
+const refDe=rg=>{const q=vqDe(rg.startContainer),v=q&&q.nextElementSibling;if(!v||!v.classList.contains('vref'))return'';const base=v.textContent.split('·')[0].trim();
+  const m=base.match(/^(.*?\s\d+):/);if(!m||!q.querySelector('sup.vn'))return base;
+  const a=versoEm(q,rg.startContainer),z=versoEm(q,rg.endContainer)||a;if(!a)return base;return z>a?`${m[1]}:${a}-${z}`:`${m[1]}:${a}`};
+const grifar=(cont,r)=>{const ini=offs(cont,r.startContainer,r.startOffset),fim=offs(cont,r.endContainer,r.endOffset);
+  let l=(grifos[cur]||[]).concat([[ini,fim]]).sort((x,y)=>x[0]-y[0]);const u=[];
+  for(const g of l){const p=u[u.length-1];if(p&&(g[0]<=p[1]||soEspaco(cont,p[1],g[0])))p[1]=Math.max(p[1],g[1]);else u.push(g.slice())}
+  grifos[cur]=u;salvarG();return u.find(g=>g[0]<=ini&&ini<=g[1])};
+const linhasG=g=>{const cc=VB(),rg=cc&&rangeDe(cc,g[0],g[1]);if(!rg)return[];const out=[];
+  for(const q of rg.getClientRects()){if(q.width<2)continue;const l=out.find(o=>Math.abs((o.top+o.bottom)/2-(q.top+q.bottom)/2)<q.height*.5);
+    if(l){l.left=Math.min(l.left,q.left);l.right=Math.max(l.right,q.right);l.top=Math.min(l.top,q.top);l.bottom=Math.max(l.bottom,q.bottom)}else out.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom})}
+  return out.sort((a,b)=>a.top-b.top)};
+const tirarGrifo=g=>{grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1]));salvarG();regrifar()};
+const apagarLinha=(g,ln)=>{const cc=VB();const my=(ln.top+ln.bottom)/2;
+  const c1=caretEm(ln.left+1,my),c2=caretEm(ln.right-1,my);if(!c1||!c2)return false;
+  const r1=document.createRange();r1.setStart(c1[0],c1[1]);r1.setEnd(c1[0],c1[1]);palavras(r1);
+  const r2=document.createRange();r2.setStart(c2[0],c2[1]);r2.setEnd(c2[0],c2[1]);palavras(r2);
+  let a=Math.max(g[0],offs(cc,r1.startContainer,r1.startOffset)),b=Math.min(g[1],offs(cc,r2.endContainer,r2.endOffset));if(b<=a)return false;
+  const T=cc.textContent,tem=(x,y)=>/[\p{L}\p{N}]/u.test(T.slice(x,y));const novos=[];
+  let x0=g[0],x1=a;while(x1>x0&&/\s/.test(T[x1-1]))x1--;if(tem(x0,x1))novos.push([x0,x1]);
+  let y0=b,y1=g[1];while(y0<y1&&/\s/.test(T[y0]))y0++;if(tem(y0,y1))novos.push([y0,y1]);
+  grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1])).concat(novos).sort((p,q)=>p[0]-q[0]);salvarG();regrifar();return true};
+function colocarNoDiario(txt,ref){const t=$('#fX');const add=`“${txt}”${ref?` (${ref})`:''}`;
+  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';grow();autosave();toast('Colocado no diário')}
+const balao=(g,txt,ref,y)=>{const ms=VB().querySelectorAll(`mark.hl[data-g="${g[0]}-${g[1]}"]`);if(!ms.length)return;
+  const lns=linhasG(g);let ln=null;if(lns.length>1){ln=y!=null&&lns.find(l=>y>=l.top-4&&y<=l.bottom+4)||lns[lns.length-1]}
+  hlb.innerHTML='<button type="button" class="cl" data-a="n">✎ Colocar no diário</button>'+(ln?'<button type="button" data-a="l">Apagar esta linha</button><button type="button" data-a="d">Apagar tudo</button>':'<button type="button" data-a="d">Apagar grifo</button>');
+  posB(ln?{left:ln.left,width:ln.right-ln.left,top:ln.top,bottom:ln.bottom}:ms[0].getBoundingClientRect());
+  hlb.onclick=ev=>{const a=ev.target.closest('button');if(!a)return;esconderB();
+    if(a.dataset.a==='n')colocarNoDiario(txt||[...ms].map(z=>z.textContent).join(' '),ref);
+    else if(a.dataset.a==='l'){if(!apagarLinha(g,ln))tirarGrifo(g)}
+    else tirarGrifo(g)}};
+const caretEm=(x,y)=>{const cc=VB(),liga=cc&&!cc.classList.contains('selec');if(liga)cc.classList.add('selec');try{return caretEm0(x,y)}finally{if(liga)cc.classList.remove('selec')}};
+const caretEm0=(x,y)=>{if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r?[r.startContainer,r.startOffset]:null}
+  if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p?[p.offsetNode,p.offset]:null}return null};
+const NAOG='button,a,input,textarea,#hlb';
+const normCaret=c=>{if(!c)return null;let [n,o]=c;if(n.nodeType===3)return c;
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let ch=n.childNodes[o];
+  if(ch){if(ch.nodeType===3)return[ch,0];w.currentNode=ch;const q=w.nextNode();return q&&n.contains(q)?[q,0]:null}
+  let last=null,q;while(q=w.nextNode())last=q;return last?[last,last.data.length]:null};
+const caretPerto=(x,y)=>{const cont=VB();if(!cont)return null;
+  for(const dx of [0,6,12,20,28,-6,-12,-20,-28]){const c=normCaret(caretEm(x+dx,y));
+    if(c&&cont.contains(c[0])&&c[0].nodeType===3&&vqDe(c[0])&&!c[0].parentElement.closest(NAOG)){
+      const r=document.createRange();r.setStart(c[0],Math.min(c[1],c[0].data.length));r.setEnd(c[0],Math.min(c[1],c[0].data.length));const q=r.getBoundingClientRect();
+      if(q.height&&Math.abs((q.top+q.bottom)/2-y)>q.height*1.2)continue;return c}}return null};
+const LT=/[\p{L}\p{M}\p{N}’'-]/u;
+const palavras=r=>{const bloco=n=>vqDe(n)||VB();
+  const tw=(b,n)=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);w.currentNode=n;return w};
+  let n=r.startContainer,o=r.startOffset;
+  if(n.nodeType===3){const w=tw(bloco(n),n);for(;;){const t=n.data;while(o>0&&LT.test(t[o-1]))o--;
+    if(o>0)break;const p=w.previousNode();if(!p||!p.data.length||!LT.test(p.data[p.data.length-1]))break;n=p;o=p.data.length}r.setStart(n,o)}
+  n=r.endContainer;o=r.endOffset;
+  if(n.nodeType===3){const w=tw(bloco(n),n);for(;;){const t=n.data;while(o<t.length&&LT.test(t[o]))o++;
+    if(o<t.length)break;const q=w.nextNode();if(!q||!q.data.length||!LT.test(q.data[0]))break;n=q;o=0}r.setEnd(n,o)}};
+/* um grifo fica dentro de um versículo só */
+const prender=r=>{const q=vqDe(r.startContainer);if(!q)return null;if(vqDe(r.endContainer)!==q){r.setEnd(q,q.childNodes.length)}return r};
+const confirmar=(cont,r,y)=>{r=prender(r);if(!r||!r.toString().trim())return;
+  const g=grifar(cont,r);getSelection().removeAllRanges();regrifar();if(!g)return;
+  const rg=rangeDe(cont,g[0],g[1])||r;balao(g,textoDe(rg),refDe(rg),y)};
+let gd=null;
+const prever=r=>{if(window.CSS&&CSS.highlights&&window.Highlight){if(r)CSS.highlights.set('gp',new Highlight(r));else CSS.highlights.delete('gp')}};
+document.addEventListener('touchstart',e=>{gd=null;const cont=VB();
+  if(!cont||view!=='W'||e.touches.length!==1)return;const t=e.touches[0],el=e.target;
+  if(!cont.contains(el)||(el.closest&&el.closest(NAOG)))return;
+  const c=caretPerto(t.clientX,t.clientY);if(!c)return;
+  gd={x:t.clientX,y:t.clientY,c,modo:'?',r:null,t0:performance.now()}},{passive:true});
+const faixa=(x,y)=>{const cont=VB(),c=normCaret((gd&&gd.leve?caretEm0:caretEm)(x,y));if(!gd||!c||!cont.contains(c[0]))return null;
+  const r=document.createRange();try{r.setStart(gd.c[0],gd.c[1]);r.setEnd(c[0],c[1]);if(r.collapsed){r.setStart(c[0],c[1]);r.setEnd(gd.c[0],gd.c[1])}}catch(_){return null}
+  palavras(r);return prender(r)};
+const quadro=()=>{if(!gd)return;gd.raf=0;const p=gd.pp&&Date.now()-gd.ppt<60?gd.pp:[gd.px,gd.py];const r=faixa(p[0],p[1]);if(r){gd.r=r;prever(r)}};
+document.addEventListener('touchmove',e=>{if(!gd)return;const t=e.touches[0],dx=t.clientX-gd.x,dy=t.clientY-gd.y;
+  if(gd.modo==='?'){const lim=performance.now()-gd.t0<300?3:12;if(Math.abs(dx)<lim&&Math.abs(dy)<lim)return;
+    if(Math.abs(dx)>=Math.abs(dy)){gd.modo='g';esconderB();const cc=VB();if(cc){cc.classList.add('grf');gd.leve=true}}else{gd=null;return}}
+  e.preventDefault();gd.px=t.clientX;gd.py=t.clientY;if(!gd.raf)gd.raf=requestAnimationFrame(quadro)},{passive:false});
+document.addEventListener('pointermove',e=>{if(!gd||gd.modo!=='g'||e.pointerType!=='touch')return;
+  let p=null;if(e.getPredictedEvents){const pr=e.getPredictedEvents();if(pr.length)p=pr[pr.length-1]}
+  if(!p&&e.getCoalescedEvents){const co=e.getCoalescedEvents();if(co.length)p=co[co.length-1]}
+  if(p){gd.pp=[p.clientX,p.clientY];gd.ppt=Date.now()}},{passive:true});
+document.addEventListener('touchend',()=>{if(!gd)return;if(gd.raf)cancelAnimationFrame(gd.raf);
+  if(gd.modo==='g'&&gd.px!=null){const rf=faixa(gd.px,gd.py);if(rf)gd.r=rf}const g=gd;gd=null;{const cc=VB();if(cc)cc.classList.remove('grf')}prever(null);
+  if(g.modo==='g'&&g.r&&!g.r.collapsed)confirmar(VB(),g.r,g.py)},{passive:true});
+document.addEventListener('touchcancel',()=>{gd=null;prever(null);const cc=VB();if(cc)cc.classList.remove('grf')});
+/* no computador: selecionar com o mouse também grifa */
+document.addEventListener('mouseup',e=>{if(e.target.closest&&e.target.closest('#hlb'))return;setTimeout(()=>{const sel=getSelection(),cont=VB();
+  if(!sel||sel.isCollapsed||!sel.rangeCount||!cont)return;const r=sel.getRangeAt(0);if(!cont.contains(r.commonAncestorContainer)&&!vqDe(r.startContainer))return;
+  palavras(r);confirmar(cont,r,e.clientY)},10)});
+/* tocar num grifo abre as opções; tocar fora fecha */
+document.addEventListener('click',e=>{if(e.target.closest('#hlb'))return;const m=e.target.closest&&e.target.closest('#verses mark.hl');
+  if(m&&getSelection().isCollapsed){const g=m.dataset.g.split('-').map(Number),rg=rangeDe(VB(),g[0],g[1]);balao(g,rg?textoDe(rg):m.textContent,rg?refDe(rg):'',e.clientY);return}
+  if(!hlb.hidden)esconderB()});
 
 /* ---------- editor ---------- */
 function blank(d){return{date:d,title:'',text:'',grat:'',ora:'',ans:false,ansAt:'',deus:'',photos:[]}}
@@ -507,7 +638,7 @@ function grow(){const t=$('#fX');t.style.height='auto';t.style.height=Math.max(2
 function openDay(d){cur=d;draft=JSON.parse(JSON.stringify(ENT[d]||blank(d)));renderEditor();renderVerses();setView('W');window.scrollTo({top:0,behavior:'smooth'})}
 function collect(){draft.title=$('#fT').value;draft.text=$('#fX').value;draft.grat=$('#fG').value;draft.ora=$('#fO').value;draft.deus=$('#fD').value}
 async function persist(){collect();if(!hasContent(draft)){if(ENT[cur]){delete ENT[cur];await DB.del(cur)}return false}
-  draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv};
+  draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv,tema:VV.tema};
   ENT[cur]=JSON.parse(JSON.stringify(draft));await DB.put(ENT[cur]);renderHero();renderWeek();return true}
 function autosave(){$('#autos').textContent='salvando…';clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await persist();$('#autos').textContent=ok?'salvo automaticamente · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
   if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`},900)}
@@ -517,7 +648,7 @@ function syncGuides(){[['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g).class
 [['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g+' label').onclick=()=>{const o=$(g).classList.toggle('open');if(o)setTimeout(()=>$(t).focus(),50)}});
 ['#fG','#fD'].forEach(t=>$(t).addEventListener('input',syncGuides));
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');$('.tabs').classList.toggle('stuck',h.getBoundingClientRect().bottom<40)},{passive:true});
-$('#fA').onclick=()=>{draft.ans=!draft.ans;draft.ansAt=draft.ans?today():'';renderEditor();autosave()};
+$('#fA').onclick=()=>{collect();draft.ans=!draft.ans;draft.ansAt=draft.ans?today():'';$('#fA').classList.toggle('on',draft.ans);$('#fAl').textContent=draft.ans?('Respondida em '+fromIso(draft.ansAt).toLocaleDateString('pt-BR')+' 🙌'):'Oração respondida?';autosave()};
 $('#bSave').onclick=async()=>{clearTimeout(saveT);const ok=await persist();toast(ok?'Página guardada':'Escreva algo antes de salvar');if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`};
 $('#sdate').onclick=()=>{const p=$('#pick');p.max=today();p.value=cur;if(p.showPicker)p.showPicker();else p.click()};
 $('#pick').onchange=e=>{if(e.target.value&&e.target.value<=today())openDay(e.target.value)};
@@ -571,16 +702,16 @@ function renderPray(list){
   const card=e=>{const d=fromIso(e.date);return`<div class="pr"><div class="h"><span class="k">${pad(d.getDate())} ${MES[d.getMonth()].slice(0,3)} ${d.getFullYear()}</span>${e.ans?'<span class="tag ok">Respondida'+(e.ansAt?' · '+fromIso(e.ansAt).toLocaleDateString('pt-BR'):'')+'</span>':'<span class="tag">Em oração</span>'}</div><p>${esc(e.ora)}</p><div class="row"><button class="pbtn" data-o="${e.date}">Abrir página</button><button class="pbtn ${e.ans?'':'ok'}" data-a="${e.date}">${e.ans?'Desmarcar':'✓ Deus respondeu'}</button></div></div>`};
   $('#pBody').innerHTML=(pend.length?`<div class="mh" style="margin-left:0"><span>Em oração</span><em>${pend.length}</em></div>`+pend.map(card).join(''):'')+(done.length?`<div class="mh" style="margin-left:0;margin-top:18px"><span>Respondidas</span><em>${done.length}</em></div>`+done.map(card).join(''):'');
   $('#pBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>reader(b.dataset.o));
-  $('#pBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const e=ENT[b.dataset.a];e.ans=!e.ans;e.ansAt=e.ans?today():'';await DB.put(e);if(e.date===cur)draft=JSON.parse(JSON.stringify(e)),renderEditor();if(e.ans)toast('Glória a Deus! 🙌');renderPages()});
+  $('#pBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const e=ENT[b.dataset.a];e.ans=!e.ans;e.ansAt=e.ans?today():'';await DB.put(e);if(e.date===cur){draft.ans=e.ans;draft.ansAt=e.ansAt;renderEditor()}if(e.ans)toast('Glória a Deus! 🙌');renderPages()});
 }
 
 /* ---------- reader ---------- */
 function modal(html,cls){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md ${cls||''}"><div class="grab"></div>${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
-  const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${esc(x.text)}”</p><span class="vref" style="text-align:left">${x.ref} · ${x.ver||'ARA'}</span>`).join('<div style="height:8px"></div>'):'';
+  const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${versoHTML(x)}”</p><span class="vref" style="text-align:left">${x.ref} · ${x.ver||'ARA'}</span>`).join('<div style="height:8px"></div>'):'';
   const sec=(t,v)=>v&&v.trim()?`<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
   const o=modal(`<div class="rd"><div class="dt"><b>${pad(d.getDate())}</b><span>${MES[d.getMonth()]} · ${d.getFullYear()}</span><em>${SEM[d.getDay()]}</em></div>
-   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="sec"><h4>Versículos do dia</h4>${vv}</div><div style="height:14px"></div>`:''}
+   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="sec"><h4>Versículos do dia${e.verses.tema?' · '+esc(e.verses.tema):''}</h4>${vv}</div><div style="height:14px"></div>`:''}
    <div class="body">${esc(e.text)}</div>${sec('Pelo que sou grata',e.grat)}${sec('Pedido de oração'+(e.ans?' · respondida 🙌':''),e.ora)}${sec('O que Deus falou comigo',e.deus)}
    ${(e.photos||[]).length?`<div class="pics">${e.photos.map(p=>`<img src="${p}">`).join('')}</div>`:''}
    <div class="acts"><button class="pri" id="rE">Editar</button><button id="rP">PDF</button><button class="del" id="rD">Excluir</button></div></div>`);
@@ -593,7 +724,7 @@ function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
 /* ---------- PDF (impressão) ---------- */
 function printEntries(list){if(!list.length)return toast('Nenhuma página nesse período');
   $('#print').innerHTML=list.map(e=>{const d=fromIso(e.date);const s=(t,v)=>v&&v.trim()?`<div class="s"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
-   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`“${esc(x.text)}” <small>${x.ref} · ${x.ver||'ARA'}</small>`).join('<br>'):'';
+   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`“${versoHTML(x)}” <small>${x.ref} · ${x.ver||'ARA'}</small>`).join('<br>'):'';
    return `<section class="pp"><div class="hd"><span>Meus Dias em Jesus · a caminhada</span><img src="icon-192.png"></div><div class="dd">${pad(d.getDate())}</div><div class="mm">${MES[d.getMonth()]} · ${d.getFullYear()} · ${SEM[d.getDay()]}</div>
    ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="vv">${vv}</div>`:''}<div class="b">${esc(e.text)}</div>${s('Pelo que sou grata',e.grat)}${s('Pedido de oração'+(e.ans?' · respondida':''),e.ora)}${s('O que Deus falou comigo',e.deus)}
    ${(e.photos||[]).length?`<div class="pics">${e.photos.map(p=>`<img src="${p}">`).join('')}</div>`:''}</section>`}).join('');
@@ -620,9 +751,9 @@ function settings(){
   o.querySelector('#sD').onclick=e=>{LS.set('dark',!LS.get('dark',false));applyTheme();e.target.classList.toggle('on')};
   o.querySelector('#sPin').onclick=()=>{o.remove();if(LS.get('pin','')){LS.set('pin','');toast('Senha removida')}else lockScreen('create')};
   o.querySelector('#sPdf').onclick=()=>{const m=o.querySelector('#sM').value;printEntries(sorted().filter(e=>e.date.startsWith(m)).reverse())};
-  o.querySelector('#sExp').onclick=()=>{const b=new Blob([JSON.stringify({app:'meus-dias-em-jesus',v:1,entries:Object.values(ENT)})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meus-dias-backup-'+today()+'.json';a.click();toast('Cópia salva')};
+  o.querySelector('#sExp').onclick=()=>{const b=new Blob([JSON.stringify({app:'meus-dias-em-jesus',v:2,entries:Object.values(ENT),grifos})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meus-dias-backup-'+today()+'.json';a.click();toast('Cópia salva')};
   o.querySelector('#sImp').onclick=()=>o.querySelector('#sFile').click();
-  o.querySelector('#sFile').onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());let n=0;for(const e of j.entries||[]){if(e.date){ENT[e.date]=e;await DB.put(e);n++}}toast(n+' páginas restauradas');renderHero();openDay(cur)}catch(e){toast('Arquivo inválido')}};
+  o.querySelector('#sFile').onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());let n=0;for(const e of j.entries||[]){if(e.date){ENT[e.date]=e;await DB.put(e);n++}}if(j.grifos){Object.assign(grifos,j.grifos);salvarG()}toast(n+' páginas restauradas');renderHero();openDay(cur)}catch(e){toast('Arquivo inválido')}};
 }
 $('#btnSet').onclick=settings;
 $('#btnTheme').onclick=()=>{LS.set('dark',!LS.get('dark',false));applyTheme()};
@@ -643,7 +774,7 @@ function lockScreen(mode){ // 'open' | 'create'
 }
 
 /* ---------- splash / toast ---------- */
-function showSplash(ms){const s=$('#splash');s.className='splash';s.innerHTML=coverHTML(LS.get('cover',1));setTimeout(()=>s.classList.add('out'),ms)}
+function showSplash(ms){let s=$('#splash');if(!s){s=document.createElement('div');s.id='splash';document.body.appendChild(s)}s.className='splash';s.innerHTML=coverHTML(LS.get('cover',1));setTimeout(()=>s.classList.add('out'),ms)}
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- boot ---------- */
