@@ -118,7 +118,7 @@ input,textarea{font:inherit;color:inherit}
 .state.new{background:var(--roseSoft);color:var(--rose2)}
 .ttl{width:100%;border:0;outline:0;background:none;font:600 22px var(--serif);color:var(--ink);margin:2px 0 6px}
 .ttl::placeholder{color:var(--mute);font-weight:400;font-style:italic}
-.txt{width:100%;min-height:200px;border:0;outline:0;resize:none;background:transparent;font:17px/28px var(--serif);color:var(--ink2);
+.txt{width:100%;min-height:200px;overflow:hidden;overflow-anchor:none;border:0;outline:0;resize:none;background:transparent;font:17px/28px var(--serif);color:var(--ink2);
   background-image:repeating-linear-gradient(transparent 0 27px,var(--paperLine) 27px 28px);background-attachment:local}
 .txt::placeholder{color:var(--mute);font-style:italic}
 .guides{margin-top:12px;display:grid;gap:10px}
@@ -547,7 +547,7 @@ const apagarLinha=(g,ln)=>{const cc=VB();const my=(ln.top+ln.bottom)/2;
   let y0=b,y1=g[1];while(y0<y1&&/\s/.test(T[y0]))y0++;if(tem(y0,y1))novos.push([y0,y1]);
   grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1])).concat(novos).sort((p,q)=>p[0]-q[0]);salvarG();regrifar();return true};
 function colocarNoDiario(txt,ref){const t=$('#fX');const add=`“${txt}”${ref?` (${ref})`:''}`;
-  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';grow();autosave();toast('Colocado no diário')}
+  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';grow(true);autosave();toast('Colocado no diário')}
 const balao=(g,txt,ref,y)=>{const ms=VB().querySelectorAll(`mark.hl[data-g="${g[0]}-${g[1]}"]`);if(!ms.length)return;
   const lns=linhasG(g);let ln=null;if(lns.length>1){ln=y!=null&&lns.find(l=>y>=l.top-4&&y<=l.bottom+4)||lns[lns.length-1]}
   hlb.innerHTML='<button type="button" class="cl" data-a="n">✎ Colocar no diário</button>'+(ln?'<button type="button" data-a="l">Apagar esta linha</button><button type="button" data-a="d">Apagar tudo</button>':'<button type="button" data-a="d">Apagar grifo</button>');
@@ -630,18 +630,23 @@ function renderEditor(){
   $('#state').innerHTML=done?`<span class="state ok">✓ Dia já escrito · editando</span>`:`<span class="state new">✎ Nova página</span>`;
   $('#fT').value=e.title;$('#fX').value=e.text;$('#fG').value=e.grat;$('#fO').value=e.ora;$('#fD').value=e.deus;
   $('#fA').classList.toggle('on',!!e.ans);$('#fAl').textContent=e.ans?('Respondida'+(e.ansAt?' em '+fromIso(e.ansAt).toLocaleDateString('pt-BR'):'')+' 🙌'):'Oração respondida?';
-  renderPics();renderWeek();grow();document.querySelectorAll('.g.col').forEach(g=>g.classList.remove('open'));syncGuides();
+  renderPics();renderWeek();grow(true);document.querySelectorAll('.g.col').forEach(g=>g.classList.remove('open'));syncGuides();
 }
 function renderPics(){$('#pics').innerHTML=draft.photos.map((p,i)=>`<div class="ph" style="background-image:url(${p})" data-i="${i}"><button data-x="${i}">×</button></div>`).join('');
   $('#pics').querySelectorAll('.ph').forEach(el=>el.onclick=ev=>{if(ev.target.dataset.x!=null){draft.photos.splice(+ev.target.dataset.x,1);renderPics();autosave();return}zoom(draft.photos[+el.dataset.i])})}
-function grow(){const t=$('#fX');t.style.height='auto';t.style.height=Math.max(200,t.scrollHeight)+'px'}
+/* a caixa só cresce enquanto escreve (encolher no meio da digitação faz o iPhone pular a tela) */
+function grow(full){const t=$('#fX');const y=window.scrollY;
+  if(full){t.style.height='auto';t.style.height=Math.max(200,t.scrollHeight+4)+'px'}
+  else if(t.scrollHeight>t.clientHeight){t.style.height=(t.scrollHeight+28)+'px'}
+  if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y)}
 function openDay(d){cur=d;draft=JSON.parse(JSON.stringify(ENT[d]||blank(d)));renderEditor();renderVerses();setView('W');window.scrollTo({top:0,behavior:'smooth'})}
 function collect(){draft.title=$('#fT').value;draft.text=$('#fX').value;draft.grat=$('#fG').value;draft.ora=$('#fO').value;draft.deus=$('#fD').value}
 async function persist(){collect();if(!hasContent(draft)){if(ENT[cur]){delete ENT[cur];await DB.del(cur)}return false}
   draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv,tema:VV.tema};
-  ENT[cur]=JSON.parse(JSON.stringify(draft));await DB.put(ENT[cur]);renderHero();renderWeek();return true}
+  ENT[cur]=JSON.parse(JSON.stringify(draft));await DB.put(ENT[cur]);renderHero();marcarSemana();return true}
+function marcarSemana(){document.querySelectorAll('#week button').forEach(b=>b.classList.toggle('done',hasContent(ENT[b.dataset.d])))}
 function autosave(){$('#autos').textContent='salvando…';clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await persist();$('#autos').textContent=ok?'salvo automaticamente · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
-  if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`},900)}
+  if(ok&&!$('#state .ok'))$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`},900)}
 ['#fT','#fX','#fG','#fO','#fD'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#fX')grow();autosave()}));
 
 function syncGuides(){[['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g).classList.toggle('has',!!$(t).value.trim())})}
