@@ -1,0 +1,14 @@
+{
+  "name": "Meus Dias em Jesus — a caminhada",
+  "short_name": "Meus Dias",
+  "description": "Meu diário com Deus: versículos do dia, orações, gratidão e fotos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4f5",
+  "theme_color": "#f3e6eb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

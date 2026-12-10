@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dce5"/>
+      <stop offset=".55" stop-color="#f4eef0"/>
+      <stop offset="1" stop-color="#ece9eb"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="512" cy="560" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6f8"/>
+      <stop offset="1" stop-color="#f6ecf0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+  <!-- colinas -->
+  <path d="M0 640 C190 560 380 590 512 615 C650 585 840 555 1024 630 V1024 H0Z" fill="#ead9df"/>
+  <path d="M0 760 C210 690 380 715 530 735 C690 705 860 700 1024 750 V1024 H0Z" fill="#e3cdd5"/>
+  <path d="M0 880 C230 830 400 845 560 855 C720 838 880 838 1024 870 V1024 H0Z" fill="#dcc3cc"/>
+  <!-- luz forte no lugar da cruz -->
+  <radialGradient id="lz" cx="512" cy="540" r="330" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity="1"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="rh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <circle cx="512" cy="540" r="330" fill="url(#lz)"/>
+  <circle cx="512" cy="540" r="48" fill="#fff"/>
+  <circle cx="512" cy="540" r="74" fill="#fff" opacity=".6"/>
+  <!-- caminho -->
+  <path d="M380 1024 C420 900 560 820 520 700 C508 668 506 640 506 615 L518 615 C520 640 526 668 540 700 C600 820 610 920 650 1024Z" fill="url(#road)"/>
+  <!-- estrela -->
+  <path d="M720 420 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z" fill="#c48e9e"/>
+<text x="512" y="232" text-anchor="middle" font-family="Crimson Text, Crimson, Georgia, serif" font-size="104" fill="#3a3236">Meus Dias em Jesus</text>
+  <text x="512" y="300" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="30" letter-spacing="15" fill="#9c6377">A CAMINHADA</text>
+</svg>
