@@ -445,8 +445,8 @@ function seed(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.im
 async function apiGet(path){
   const h={};const tk=LS.get('token','');if(tk)h.Authorization='Bearer '+tk;
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-  const urls=[];if(location.protocol.startsWith('http'))urls.push('/api/biblia?p='+encodeURIComponent(path));urls.push(API+path);
-  for(const u of urls){try{const hh=u.startsWith('/api')?(tk?{'x-token':tk}:{}):h;const r=await fetch(u,{headers:hh,signal:ctl.signal});if(r.ok){clearTimeout(t);return r.json()}}catch(e){}}
+  const urls=[];if(location.protocol.startsWith('http'))urls.push(path.replace('/verses/nvi/','/nvi/'));urls.push(API+path);
+  for(const u of urls){try{const hh=h;const r=await fetch(u,{headers:hh,signal:ctl.signal});if(r.ok){clearTimeout(t);return r.json()}}catch(e){}}
   clearTimeout(t);throw new Error('sem versiculo');
 }
 async function fetchVerses(dateStr,force){
