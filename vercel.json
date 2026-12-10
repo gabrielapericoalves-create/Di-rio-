@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/nvi/:path*",
-      "destination": "https://www.abibliadigital.com.br/api/verses/nvi/:path*"
+      "source": "/ara/:path*",
+      "destination": "https://bolls.life/get-text/ARA/:path*"
     }
   ],
   "headers": [

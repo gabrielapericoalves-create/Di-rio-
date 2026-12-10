@@ -390,9 +390,8 @@ input,textarea{font:inherit;color:inherit}
 /* =========================================================
    Meus Dias em Jesus — a caminhada
    Dados ficam no próprio aparelho (IndexedDB).
-   Versículos NVI: API "A Bíblia Digital" (abibliadigital.com.br)
+   Versículos: Almeida Revista e Atualizada (ARA), via bolls.life
    ========================================================= */
-const API='https://www.abibliadigital.com.br/api';
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const SEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const $=s=>document.querySelector(s);
@@ -439,38 +438,39 @@ function applyTheme(){document.documentElement.classList.toggle('dark',LS.get('d
 function streak(){let d=new Date(),n=0;if(!hasContent(ENT[iso(d)]))d.setDate(d.getDate()-1);while(hasContent(ENT[iso(d)])){n++;d.setDate(d.getDate()-1)}return n}
 function renderHero(){const d=new Date();$('#hN').textContent=pad(d.getDate());$('#hM').innerHTML=`${MES[d.getMonth()]} ${d.getFullYear()}<em>${SEM[d.getDay()]}</em>`;$('#hS').textContent=streak()}
 
-/* ---------- verses (NVI) ---------- */
+/* ---------- verses (Almeida ARA) ---------- */
 function bibleLink(book,ref){const m=ref.match(/(\d+):(\d+)/);return m?`https://www.bible.com/pt/bible/129/${book}.${m[1]}.${m[2]}.NVI`:'https://www.bible.com/pt/bible/129/'+book+'.1.NVI'}
 function seed(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return Math.abs(h)}
-async function apiGet(path){
-  const h={};const tk=LS.get('token','');if(tk)h.Authorization='Bearer '+tk;
-  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-  const urls=[];if(location.protocol.startsWith('http'))urls.push(path.replace('/verses/nvi/','/nvi/'));urls.push(API+path);
-  for(const u of urls){try{const hh=h;const r=await fetch(u,{headers:hh,signal:ctl.signal});if(r.ok){clearTimeout(t);return r.json()}}catch(e){}}
+async function getChapter(book,ch){ // Almeida Revista e Atualizada (ARA) via bolls.life
+  const urls=[];if(location.protocol.startsWith('http'))urls.push(`/ara/${book}/${ch}/`);urls.push(`https://bolls.life/get-text/ARA/${book}/${ch}/`);
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),10000);
+  for(const u of urls){try{const r=await fetch(u,{signal:ctl.signal});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length){clearTimeout(t);return j}}}catch(e){}}
   clearTimeout(t);throw new Error('sem versiculo');
 }
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+function pick(vs,sd){const ok=vs.filter(v=>{const x=clean(v.text);return x.length>25&&x.length<320});const L=ok.length?ok:vs;return L[sd%L.length]}
 async function fetchVerses(dateStr,force){
-  const key='vv_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
+  const key='va_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
   const dt=fromIso(dateStr), sd=seed(dateStr+(force?Date.now():''));
   const out={};
-  try{ // Salmo: aleatório do livro
-    const s=await apiGet('/verses/nvi/sl/random');out.sl={ref:`Salmos ${s.chapter}:${s.number}`,text:s.text.trim()};
+  try{ // Salmo do dia: capítulo e versículo sorteados pela data
+    const ch=(sd%150)+1;const vs=await getChapter(19,ch);const v=pick(vs,seed('s'+sd));
+    out.sl={ref:`Salmos ${ch}:${v.verse}`,text:clean(v.text),ver:'ARA'};
   }catch(e){}
-  try{ // Provérbios: capítulo do dia do mês (tradição "um capítulo por dia")
-    const ch=Math.min(dt.getDate(),31);const p=await apiGet(`/verses/nvi/pv/${ch}`);const vs=p.verses||[];
-    if(vs.length){const v=vs[sd%vs.length];out.pv={ref:`Provérbios ${ch}:${v.number}`,text:v.text.trim()}}
+  try{ // Provérbios: capítulo igual ao dia do mês
+    const ch=Math.min(dt.getDate(),31);const vs=await getChapter(20,ch);const v=pick(vs,sd);
+    out.pv={ref:`Provérbios ${ch}:${v.verse}`,text:clean(v.text),ver:'ARA'};
   }catch(e){}
   if(out.sl||out.pv){c=Object.assign({},c||{},out);LS.set(key,c)}
   return c;
 }
-// referências de reserva (apenas a referência + link para ler na NVI) se a API estiver fora
+// referências de reserva se a fonte estiver fora
 const FALL_SL=['23:1','27:1','34:8','37:5','46:1','46:10','51:10','55:22','62:1','91:1','103:2','118:24','119:105','121:2','139:14','143:8','16:11','19:14','28:7','30:5','32:8','40:1','63:1','84:11','90:12','100:4','107:1','113:3','145:18','147:3'];
 function fallbackFor(dateStr){const d=fromIso(dateStr);const sl=FALL_SL[seed(dateStr)%FALL_SL.length];return{sl:{ref:'Salmos '+sl,fb:1},pv:{ref:`Provérbios ${d.getDate()}`,fb:1,ch:1}}}
 function verseBlock(v,book,label){
   if(!v)return '';
-  if(v.fb){const url=v.ch?`https://www.bible.com/pt/bible/129/${book}.${v.ref.match(/\d+$/)[0]}.NVI`:bibleLink(book,v.ref);
-    return `<span class="vbadge">${label}</span><div class="vfall"><p class="vq" style="color:var(--mute)">${v.ch?'Leia o capítulo de Provérbios do dia':'Abra o versículo de hoje na Nova Versão Internacional'}</p><span class="vref">${v.ref} · NVI</span><a href="${url}" target="_blank" rel="noopener">Ler na NVI</a></div>`}
-  return `<span class="vbadge">${label}</span><p class="vq">“${esc(v.text)}”</p><span class="vref">${v.ref} · NVI</span>`;
+  if(v.fb)return `<span class="vbadge">${label}</span><p class="vq" style="color:var(--mute)">Sem conexão agora. Toque em “Outro versículo” para tentar de novo.</p>`;
+  return `<span class="vbadge">${label}</span><p class="vq">“${esc(v.text)}”</p><span class="vref">${v.ref} · ${v.ver||'ARA'}</span>`;
 }
 let VV=null;
 async function renderVerses(force){
@@ -481,7 +481,7 @@ async function renderVerses(force){
   box.innerHTML=`<div class="head"><i></i><span>Versículos do dia</span><i></i></div>${verseBlock(v.sl,'PSA','Salmos')}<div class="vsep"></div>${verseBlock(v.pv,'PRO','Provérbios')}
    <div class="vtools"><button id="vNew">↻ Outro versículo</button><button id="vCopy">Copiar</button></div>`;
   $('#vNew').onclick=()=>renderVerses(true);
-  $('#vCopy').onclick=()=>{const t=[v.sl,v.pv].filter(x=>x&&x.text).map(x=>`“${x.text}” (${x.ref}, NVI)`).join('\n\n');if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado'));else toast('Versículos indisponíveis offline')};
+  $('#vCopy').onclick=()=>{const t=[v.sl,v.pv].filter(x=>x&&x.text).map(x=>`“${x.text}” (${x.ref}, ${x.ver||'ARA'})`).join('\n\n');if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado'));else toast('Versículos indisponíveis offline')};
 }
 
 /* ---------- editor ---------- */
@@ -577,7 +577,7 @@ function renderPray(list){
 /* ---------- reader ---------- */
 function modal(html,cls){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md ${cls||''}"><div class="grab"></div>${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
-  const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${esc(x.text)}”</p><span class="vref" style="text-align:left">${x.ref} · NVI</span>`).join('<div style="height:8px"></div>'):'';
+  const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${esc(x.text)}”</p><span class="vref" style="text-align:left">${x.ref} · ${x.ver||'ARA'}</span>`).join('<div style="height:8px"></div>'):'';
   const sec=(t,v)=>v&&v.trim()?`<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
   const o=modal(`<div class="rd"><div class="dt"><b>${pad(d.getDate())}</b><span>${MES[d.getMonth()]} · ${d.getFullYear()}</span><em>${SEM[d.getDay()]}</em></div>
    ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="sec"><h4>Versículos do dia</h4>${vv}</div><div style="height:14px"></div>`:''}
@@ -593,7 +593,7 @@ function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
 /* ---------- PDF (impressão) ---------- */
 function printEntries(list){if(!list.length)return toast('Nenhuma página nesse período');
   $('#print').innerHTML=list.map(e=>{const d=fromIso(e.date);const s=(t,v)=>v&&v.trim()?`<div class="s"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
-   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`“${esc(x.text)}” <small>${x.ref} · NVI</small>`).join('<br>'):'';
+   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`“${esc(x.text)}” <small>${x.ref} · ${x.ver||'ARA'}</small>`).join('<br>'):'';
    return `<section class="pp"><div class="hd"><span>Meus Dias em Jesus · a caminhada</span><img src="icon-192.png"></div><div class="dd">${pad(d.getDate())}</div><div class="mm">${MES[d.getMonth()]} · ${d.getFullYear()} · ${SEM[d.getDay()]}</div>
    ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="vv">${vv}</div>`:''}<div class="b">${esc(e.text)}</div>${s('Pelo que sou grata',e.grat)}${s('Pedido de oração'+(e.ans?' · respondida':''),e.ora)}${s('O que Deus falou comigo',e.deus)}
    ${(e.photos||[]).length?`<div class="pics">${e.photos.map(p=>`<img src="${p}">`).join('')}</div>`:''}</section>`}).join('');
@@ -614,10 +614,6 @@ function settings(){
     <div class="ro"><div class="l"><b>Exportar mês em PDF</b><small>Para imprimir ou guardar</small></div><input type="month" id="sM" value="${ym}"><button class="chip" id="sPdf">PDF</button></div>
     <div class="ro"><div class="l"><b>Cópia de segurança</b><small>Salvar ou restaurar todas as páginas</small></div><button class="chip" id="sExp">Salvar</button><button class="chip" id="sImp">Restaurar</button></div>
    </div>
-   <div class="grp">
-    <div class="ro"><div class="l"><b>Chave da API bíblica</b><small>Opcional · token gratuito do abibliadigital.com.br remove o limite de buscas</small></div></div>
-    <div class="ro" style="padding-top:0"><input type="text" id="sTk" placeholder="cole o token aqui" value="${esc(LS.get('token',''))}" style="flex:1;width:auto"><button class="chip" id="sTkS">Salvar</button></div>
-   </div>
    <p style="text-align:center;font:italic 14px var(--serif);color:var(--mute);margin-top:8px">Suas páginas ficam guardadas só neste aparelho.<br>Faça a cópia de segurança de vez em quando.</p>
    <input type="file" id="sFile" accept="application/json" hidden></div>`,'st');
   o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{LS.set('cover',+b.dataset.c);o.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));showSplash(1400)});
@@ -627,7 +623,6 @@ function settings(){
   o.querySelector('#sExp').onclick=()=>{const b=new Blob([JSON.stringify({app:'meus-dias-em-jesus',v:1,entries:Object.values(ENT)})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meus-dias-backup-'+today()+'.json';a.click();toast('Cópia salva')};
   o.querySelector('#sImp').onclick=()=>o.querySelector('#sFile').click();
   o.querySelector('#sFile').onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());let n=0;for(const e of j.entries||[]){if(e.date){ENT[e.date]=e;await DB.put(e);n++}}toast(n+' páginas restauradas');renderHero();openDay(cur)}catch(e){toast('Arquivo inválido')}};
-  o.querySelector('#sTkS').onclick=()=>{LS.set('token',o.querySelector('#sTk').value.trim());toast('Chave salva');renderVerses(true)};
 }
 $('#btnSet').onclick=settings;
 $('#btnTheme').onclick=()=>{LS.set('dark',!LS.get('dark',false));applyTheme()};
