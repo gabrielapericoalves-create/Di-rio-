@@ -207,6 +207,26 @@ html.dark{--ink0:#e9dfe3;--gray:#a99ea3;--dash:#4f4649;--agora:#5f5659}
 .rper h3{font:400 22px var(--serif);color:var(--ink0);margin-bottom:6px}
 .rper h3 small{display:block;font:600 7.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--rose2);margin-top:4px}
 .rper .pics{margin-top:10px}
+.per .ph{cursor:pointer;user-select:none;-webkit-user-select:none}
+.per .pchev{margin-left:auto;flex:none}.per .agora+.pchev{margin-left:16px}
+.per.open .pchev{transform:rotate(-135deg);margin-top:4px}
+.per .ptxt{display:none}.per.open .ptxt{display:block;animation:fade .3s}
+.zoom{flex-direction:column;gap:16px;display:flex;align-items:center;justify-content:center}
+.zoom img{max-height:76vh}
+.zbar{display:flex;gap:10px}
+.zbar button{font:600 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;border-radius:999px;padding:0 18px;min-height:44px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.zbar .zsave{background:#f3e6eb;color:#2f282b;border:0}
+.ppass{display:none;margin:2px 0 10px;padding:8px 0 4px;border-top:1px solid var(--paperLine)}
+.per.open .ppass:not(:empty){display:block;animation:fade .3s}
+.ppass .vq{font:italic 15.5px/1.6 var(--serif);color:var(--passT);text-align:left}
+.ppass .vn{color:var(--passN)}
+.ppass .vref{display:block;text-align:left;margin:6px 0 0;font:600 7.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--passR)}
+:root{--passT:#aaa2a6;--passN:#c3b9bd;--passR:#bdb5b9}html.dark{--passT:#8f8589;--passN:#776e72;--passR:#776e72}
+.ppass .vq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ppass.selec .vq,.ppass.grf .vq{-webkit-user-select:text;user-select:text}
+@media (hover:hover) and (pointer:fine){.ppass .vq{-webkit-user-select:text;user-select:text}}
+.rpass{margin-top:10px;font:italic 15.5px/1.6 var(--serif);color:var(--passT)}
+.rpass small{display:block;font:600 7.5px var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--passR);margin-top:4px}
 /* ---------- PAGES ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .stats div{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
@@ -384,6 +404,8 @@ html.dark{--ink0:#e9dfe3;--gray:#a99ea3;--dash:#4f4649;--agora:#5f5659}
 
   .pp .pper{margin-top:14px;padding-top:10px;border-top:1px dashed #cfc6ca}
   .pp .pper h3{font-size:15pt;font-weight:400}
+  .pp .pps{margin-top:8px;font-style:italic;color:#8b8387;font-size:11pt}
+  .pp .pps small{font:600 7pt var(--sans);color:#aaa;font-style:normal;letter-spacing:.2em;text-transform:uppercase}
   .pp .pper h3 small{display:block;font:600 7pt var(--sans);letter-spacing:.2em;color:#a7707f;text-transform:uppercase}
   .pp .pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .pp .pics img{width:48%;border-radius:8px}
@@ -509,18 +531,21 @@ async function getChapter(book,ch){ // Almeida Revista e Atualizada (ARA) via bo
 }
 const clean=s=>String(s||'').replace(/<(S|sup)>[^<]*<\/\1>/gi,'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\s+([.,;:!?])/g,'$1').replace(/\s+/g,' ').trim();
 function pick(vs,sd){const ok=vs.filter(v=>{const x=clean(v.text);return x.length>25&&x.length<320});const L=ok.length?ok:vs;return L[sd%L.length]}
+const PASSAGENS={"Confiança": {"m": [23, "Isaías", "26:3-4"], "t": [24, "Jeremias", "17:7-8"], "n": [34, "Naum", "1:7"]}, "Sabedoria": {"m": [59, "Tiago", "1:5"], "t": [51, "Colossenses", "3:16"], "n": [18, "Jó", "28:28"]}, "A Palavra de Deus": {"m": [6, "Josué", "1:8"], "t": [55, "2 Timóteo", "3:16-17"], "n": [58, "Hebreus", "4:12"]}, "Proteção": {"m": [23, "Isaías", "41:10"], "t": [53, "2 Tessalonicenses", "3:3"], "n": [5, "Deuteronômio", "31:8"]}, "Direção": {"m": [23, "Isaías", "30:21"], "t": [43, "João", "14:6"], "n": [23, "Isaías", "58:11"]}, "Alegria": {"m": [16, "Neemias", "8:10"], "t": [50, "Filipenses", "4:4"], "n": [45, "Romanos", "15:13"]}, "Palavras": {"m": [49, "Efésios", "4:29"], "t": [51, "Colossenses", "4:6"], "n": [59, "Tiago", "1:19"]}, "O coração": {"m": [26, "Ezequiel", "36:26"], "t": [40, "Mateus", "5:8"], "n": [9, "1 Samuel", "16:7"]}, "Humildade": {"m": [33, "Miqueias", "6:8"], "t": [50, "Filipenses", "2:3-4"], "n": [60, "1 Pedro", "5:5-6"]}, "Generosidade": {"m": [47, "2 Coríntios", "9:7"], "t": [44, "Atos", "20:35"], "n": [42, "Lucas", "6:38"]}, "Paz e descanso": {"m": [43, "João", "14:27"], "t": [40, "Mateus", "11:28-30"], "n": [50, "Filipenses", "4:7"]}, "Trabalho": {"m": [51, "Colossenses", "3:23-24"], "t": [21, "Eclesiastes", "9:10"], "n": [46, "1 Coríntios", "15:58"]}, "Amizade e amor": {"m": [46, "1 Coríntios", "13:4-7"], "t": [43, "João", "15:12-13"], "n": [62, "1 João", "4:7-8"]}, "Temor do Senhor": {"m": [5, "Deuteronômio", "10:12"], "t": [23, "Isaías", "33:6"], "n": [39, "Malaquias", "3:16"]}, "Perdão": {"m": [62, "1 João", "1:9"], "t": [49, "Efésios", "4:32"], "n": [23, "Isaías", "1:18"]}, "Família": {"m": [6, "Josué", "24:15"], "t": [49, "Efésios", "6:1-4"], "n": [5, "Deuteronômio", "6:6-7"]}, "Integridade": {"m": [56, "Tito", "2:7-8"], "t": [42, "Lucas", "16:10"], "n": [50, "Filipenses", "4:8"]}, "Força e coragem": {"m": [6, "Josué", "1:9"], "t": [23, "Isaías", "40:29-31"], "n": [50, "Filipenses", "4:13"]}, "Paciência": {"m": [59, "Tiago", "5:7-8"], "t": [45, "Romanos", "12:12"], "n": [48, "Gálatas", "6:9"]}, "Buscar a Deus": {"m": [24, "Jeremias", "29:12-13"], "t": [40, "Mateus", "6:33"], "n": [59, "Tiago", "4:8"]}, "Provisão": {"m": [50, "Filipenses", "4:19"], "t": [40, "Mateus", "6:26"], "n": [1, "Gênesis", "22:14"]}, "Ansiedade": {"m": [40, "Mateus", "6:34"], "t": [60, "1 Pedro", "5:7"], "n": [50, "Filipenses", "4:6"]}, "Planos e futuro": {"m": [24, "Jeremias", "29:11"], "t": [59, "Tiago", "4:13-15"], "n": [23, "Isaías", "55:8-9"]}, "Fidelidade de Deus": {"m": [25, "Lamentações", "3:22-23"], "t": [55, "2 Timóteo", "2:13"], "n": [5, "Deuteronômio", "7:9"]}, "Correção": {"m": [58, "Hebreus", "12:11"], "t": [66, "Apocalipse", "3:19"], "n": [18, "Jó", "5:17"]}};
 const TEMAS=[["Confiança", [["37:3-7", "3:5"], ["20:6-8", "16:20"], ["62:5-8", "29:25"]]], ["Sabedoria", [["111:7-10", "9:10"], ["90:12-14", "2:6"], ["19:7-10", "4:7"]]], ["A Palavra de Deus", [["119:9-11", "4:20"], ["119:103-105", "30:5"], ["119:97-100", "6:23"]]], ["Proteção", [["91:1-4", "18:10"], ["46:1-3", "14:26"], ["121:5-8", "2:8"]]], ["Direção", [["25:8-10", "3:6"], ["37:23-24", "16:9"], ["143:8-10", "20:24"], ["16:7-11", "4:26"]]], ["Alegria", [["16:8-11", "17:22"], ["118:21-24", "15:13"], ["30:1-5", "15:15"]]], ["Palavras", [["141:3-4", "21:23"], ["19:12-14", "15:1"], ["34:11-14", "18:21"]]], ["O coração", [["51:10-12", "4:23"], ["139:23-24", "21:2"], ["86:11-12", "23:26"]]], ["Humildade", [["131:1-3", "22:4"], ["138:6-8", "11:2"], ["147:3-6", "16:18"]]], ["Generosidade", [["37:21-25", "11:25"], ["112:5-9", "19:17"], ["41:1-3", "22:9"]]], ["Paz e descanso", [["4:6-8", "3:24"], ["23:1-3", "1:33"], ["116:7-9", "14:30"]]], ["Trabalho", [["90:16-17", "16:3"], ["128:1-2", "14:23"], ["127:1-2", "12:24"]]], ["Amizade e amor", [["133:1-3", "17:17"], ["133:1-3", "27:17"], ["15:1-3", "10:12"]]], ["Temor do Senhor", [["34:8-11", "1:7"], ["112:1-3", "14:27"], ["25:12-14", "19:23"]]], ["Perdão", [["32:1-5", "28:13"], ["103:8-12", "17:9"], ["130:3-5", "17:9"]]], ["Família", [["127:3-5", "22:6"], ["128:1-4", "31:10"], ["68:5-6", "24:3"]]], ["Integridade", [["15:1-5", "10:9"], ["25:20-21", "11:3"], ["26:1-3", "20:7"]]], ["Força e coragem", [["27:1-3", "28:1"], ["18:30-33", "24:10"], ["31:23-24", "24:5"]]], ["Paciência", [["37:7-9", "14:29"], ["37:8-11", "16:32"], ["40:1-3", "19:11"]]], ["Buscar a Deus", [["5:1-3", "8:17"], ["63:1-4", "8:34"], ["27:4-8", "8:17"]]], ["Provisão", [["23:1-3", "10:3"], ["37:25-26", "10:22"], ["34:8-10", "3:10"]]], ["Ansiedade", [["94:17-19", "12:25"], ["34:4-6", "12:25"], ["42:8-11", "17:22"]]], ["Planos e futuro", [["33:10-12", "19:21"], ["37:4-6", "16:1"], ["138:7-8", "16:9"], ["20:4-5", "16:3"]]], ["Fidelidade de Deus", [["36:5-7", "3:3"], ["100:3-5", "20:6"], ["89:1-2", "3:3"]]], ["Correção", [["94:12-15", "3:11"], ["119:67-71", "12:1"], ["141:3-5", "27:6"]]]];
 function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)}
 async function getPassage(book,ref){const[ch,r]=ref.split(':');const[a,b]=r.split('-').map(Number);const z=b||a;
   const vs=await getChapter(book,+ch);const out=vs.filter(x=>+x.verse>=a&&+x.verse<=z).sort((x,y)=>x.verse-y.verse).map(x=>[+x.verse,clean(x.text)]);
   if(!out.length)throw new Error('nv');return out}
 async function fetchVerses(dateStr,force){
-  const key='vp_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
+  const key='vq_'+dateStr; let c=LS.get(key,null); if(c&&!force)return c;
   const dt=fromIso(dateStr); let ti=((dayNum(dt)%TEMAS.length)+TEMAS.length)%TEMAS.length, pi=seed(dateStr)%TEMAS[ti][1].length;
   if(force){const prev=c&&c.tema;do{ti=Math.floor(Math.random()*TEMAS.length)}while(TEMAS.length>1&&TEMAS[ti][0]===prev);pi=Math.floor(Math.random()*TEMAS[ti][1].length)}
   const [nome,pares]=TEMAS[ti],[rs,rp]=pares[pi];const out={tema:nome};
   try{const vs=await getPassage(19,rs);out.sl={ref:'Salmos '+rs,vs,text:vs.map(x=>x[1]).join(' '),ver:'ARA'}}catch(e){}
   try{const vs=await getPassage(20,rp);out.pv={ref:'Provérbios '+rp,vs,text:vs.map(x=>x[1]).join(' '),ver:'ARA'}}catch(e){}
+  const pp=PASSAGENS[nome]||{};out.per={};
+  await Promise.all(['m','t','n'].map(async k=>{const x=pp[k];if(!x)return;try{const vs=await getPassage(x[0],x[2]);out.per[k]={ref:x[1]+' '+x[2],vs,text:vs.map(v=>v[1]).join(' '),ver:'ARA'}}catch(e){}}));
   if(out.sl||out.pv){c=out;LS.set(key,c)}
   return c;
 }
@@ -541,8 +566,8 @@ async function renderVerses(force){
   const fb=fallbackFor(cur); v=Object.assign({},fb,v||{}); VV=v;
   box.innerHTML=`<div class="head"><i></i><span>Versículos do dia</span><i></i></div>${v.tema?`<div class="tema">${esc(v.tema)}</div>`:''}${verseBlock(v.sl,'PSA','Salmos')}<div class="vsep"></div>${verseBlock(v.pv,'PRO','Provérbios')}
    <div class="vtools"><button id="vNew">↻ Outro tema</button><button id="vCopy">Copiar</button></div>`;
-  $('#vNew').onclick=()=>{delete grifos[cur];salvarG();esconderB();renderVerses(true)};
-  aplicarGrifos();
+  $('#vNew').onclick=()=>{['','|m','|t','|n'].forEach(x=>delete grifos[cur+x]);salvarG();esconderB();renderVerses(true)};
+  aplicarEm(box);renderPass();
   $('#vCopy').onclick=()=>{const t=[v.sl,v.pv].filter(x=>x&&x.text).map(x=>`“${x.text}” (${x.ref}, ${x.ver||'ARA'})`).join('\n\n');if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado'));else toast('Versículos indisponíveis offline')};
 }
 
@@ -555,12 +580,15 @@ const posB=rect=>{hlb.hidden=false;const bw=hlb.offsetWidth,vw=document.document
   let x=rect.left+rect.width/2-bw/2;x=Math.max(12,Math.min(x,vw-bw-12));
   let y=rect.top+window.scrollY-hlb.offsetHeight-10;if(rect.top<110)y=rect.bottom+window.scrollY+10;
   hlb.style.left=(x+window.scrollX)+'px';hlb.style.top=y+'px'};
-const VB=()=>document.getElementById('verses');
+let GCUR=null;const VB=()=>GCUR||document.getElementById('verses');
+const gkey=()=>{const c=VB();return c&&c.dataset&&c.dataset.pp?cur+'|'+c.dataset.pp:cur};
+const aplicarEm=el=>{if(!el)return;const prev=GCUR;GCUR=el;try{aplicarGrifos()}finally{GCUR=prev}};
+const BLOCOS='#verses,.ppass';
 const vqDe=n=>n&&(n.nodeType===3?n.parentElement:n).closest('.vq');
 const offs=(cont,node,off)=>{const r=document.createRange();r.setStart(cont,0);r.setEnd(node,off);return r.toString().length};
 const textos=cont=>{const w=document.createTreeWalker(cont,NodeFilter.SHOW_TEXT);const a=[];let n,pos=0;while(n=w.nextNode()){a.push([n,pos]);pos+=n.data.length}return a};
 const aplicarGrifos=()=>{const cont=VB();if(!cont)return;
-  const lista=(grifos[cur]||[]).slice().sort((x,y)=>y[0]-x[0]);
+  const lista=(grifos[gkey()]||[]).slice().sort((x,y)=>y[0]-x[0]);
   for(const [ini,fim] of lista){for(const [n,pos] of textos(cont).reverse()){
     if(!vqDe(n))continue;const a=Math.max(ini,pos),b=Math.min(fim,pos+n.data.length);
     if(a>=b||!n.data.slice(a-pos,b-pos).trim())continue;
@@ -570,21 +598,21 @@ const regrifar=()=>{const cont=VB();if(!cont)return;cont.querySelectorAll('mark.
 const soEspaco=(cont,a,b)=>{if(b<=a)return true;for(const [n,pos] of textos(cont)){const e=pos+n.data.length;if(e<=a)continue;if(pos>=b)break;
   if(n.parentElement.closest('sup'))continue;if(/[\p{L}\p{N}]/u.test(n.data.slice(Math.max(0,a-pos),Math.min(n.data.length,b-pos))))return false}return true};
 const rangeDe=(cont,a,b)=>{const r=document.createRange();let ok=0;for(const [n,pos] of textos(cont)){const e=pos+n.data.length;
-  if(!ok&&a<=e){r.setStart(n,a-pos);ok=1}if(ok&&b<=e){r.setEnd(n,b-pos);return r}}return null};
+  if(!ok&&a<e){r.setStart(n,a-pos);ok=1}if(ok&&b<=e){r.setEnd(n,b-pos);return r}}return null};
 const textoDe=r=>{const f=r.cloneContents();f.querySelectorAll('sup').forEach(x=>x.remove());return f.textContent.replace(/\s+/g,' ').replace(/^[“"\s]+|[”"\s]+$/g,'').trim()};
 const versoEm=(q,node)=>{let v=null;for(const sp of q.querySelectorAll('sup.vn')){if(sp===node||sp.contains(node)){v=+sp.textContent;break}if(sp.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)v=+sp.textContent;else break}return v};
 const refDe=rg=>{const q=vqDe(rg.startContainer),v=q&&q.nextElementSibling;if(!v||!v.classList.contains('vref'))return'';const base=v.textContent.split('·')[0].trim();
   const m=base.match(/^(.*?\s\d+):/);if(!m||!q.querySelector('sup.vn'))return base;
   const a=versoEm(q,rg.startContainer),z=versoEm(q,rg.endContainer)||a;if(!a)return base;return z>a?`${m[1]}:${a}-${z}`:`${m[1]}:${a}`};
 const grifar=(cont,r)=>{const ini=offs(cont,r.startContainer,r.startOffset),fim=offs(cont,r.endContainer,r.endOffset);
-  let l=(grifos[cur]||[]).concat([[ini,fim]]).sort((x,y)=>x[0]-y[0]);const u=[];
+  let l=(grifos[gkey()]||[]).concat([[ini,fim]]).sort((x,y)=>x[0]-y[0]);const u=[];
   for(const g of l){const p=u[u.length-1];if(p&&(g[0]<=p[1]||soEspaco(cont,p[1],g[0])))p[1]=Math.max(p[1],g[1]);else u.push(g.slice())}
-  grifos[cur]=u;salvarG();return u.find(g=>g[0]<=ini&&ini<=g[1])};
+  grifos[gkey()]=u;salvarG();return u.find(g=>g[0]<=ini&&ini<=g[1])};
 const linhasG=g=>{const cc=VB(),rg=cc&&rangeDe(cc,g[0],g[1]);if(!rg)return[];const out=[];
   for(const q of rg.getClientRects()){if(q.width<2)continue;const l=out.find(o=>Math.abs((o.top+o.bottom)/2-(q.top+q.bottom)/2)<q.height*.5);
     if(l){l.left=Math.min(l.left,q.left);l.right=Math.max(l.right,q.right);l.top=Math.min(l.top,q.top);l.bottom=Math.max(l.bottom,q.bottom)}else out.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom})}
   return out.sort((a,b)=>a.top-b.top)};
-const tirarGrifo=g=>{grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1]));salvarG();regrifar()};
+const tirarGrifo=g=>{grifos[gkey()]=(grifos[gkey()]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1]));salvarG();regrifar()};
 const apagarLinha=(g,ln)=>{const cc=VB();const my=(ln.top+ln.bottom)/2;
   const c1=caretEm(ln.left+1,my),c2=caretEm(ln.right-1,my);if(!c1||!c2)return false;
   const r1=document.createRange();r1.setStart(c1[0],c1[1]);r1.setEnd(c1[0],c1[1]);palavras(r1);
@@ -593,11 +621,11 @@ const apagarLinha=(g,ln)=>{const cc=VB();const my=(ln.top+ln.bottom)/2;
   const T=cc.textContent,tem=(x,y)=>/[\p{L}\p{N}]/u.test(T.slice(x,y));const novos=[];
   let x0=g[0],x1=a;while(x1>x0&&/\s/.test(T[x1-1]))x1--;if(tem(x0,x1))novos.push([x0,x1]);
   let y0=b,y1=g[1];while(y0<y1&&/\s/.test(T[y0]))y0++;if(tem(y0,y1))novos.push([y0,y1]);
-  grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1])).concat(novos).sort((p,q)=>p[0]-q[0]);salvarG();regrifar();return true};
+  grifos[gkey()]=(grifos[gkey()]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1])).concat(novos).sort((p,q)=>p[0]-q[0]);salvarG();regrifar();return true};
 function colocarNoDiario(txt,ref){collect();
-  const k=cur===today()?nowPer():(['n','t','m'].find(x=>draft.per[x].text.trim())||'m');
+  const bp=GCUR&&GCUR.dataset&&GCUR.dataset.pp;const k=bp||(cur===today()?nowPer():(['n','t','m'].find(x=>draft.per[x].text.trim())||'m'));
   const t=$(`.ptxt[data-p="${k}"]`);const add=`“${txt}”${ref?` (${ref})`:''}`;
-  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';draft.per[k].text=t.value;growT(t,true);carimbar(k);autosave();toast('Colocado na '+NOMEP[k])}
+  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';draft.per[k].text=t.value;t.closest('.per').classList.add('open');growT(t,true);carimbar(k);autosave();toast('Colocado na '+NOMEP[k])}
 const balao=(g,txt,ref,y)=>{const ms=VB().querySelectorAll(`mark.hl[data-g="${g[0]}-${g[1]}"]`);if(!ms.length)return;
   const lns=linhasG(g);let ln=null;if(lns.length>1){ln=y!=null&&lns.find(l=>y>=l.top-4&&y<=l.bottom+4)||lns[lns.length-1]}
   hlb.innerHTML='<button type="button" class="cl" data-a="n">✎ Colocar no diário</button>'+(ln?'<button type="button" data-a="l">Apagar esta linha</button><button type="button" data-a="d">Apagar tudo</button>':'<button type="button" data-a="d">Apagar grifo</button>');
@@ -635,7 +663,7 @@ const confirmar=(cont,r,y)=>{r=prender(r);if(!r||!r.toString().trim())return;
   const rg=rangeDe(cont,g[0],g[1])||r;balao(g,textoDe(rg),refDe(rg),y)};
 let gd=null;
 const prever=r=>{if(window.CSS&&CSS.highlights&&window.Highlight){if(r)CSS.highlights.set('gp',new Highlight(r));else CSS.highlights.delete('gp')}};
-document.addEventListener('touchstart',e=>{gd=null;const cont=VB();
+document.addEventListener('touchstart',e=>{gd=null;const el0=e.target,bl=el0&&el0.closest&&el0.closest(BLOCOS);if(bl)GCUR=bl;const cont=bl;
   if(!cont||view!=='W'||e.touches.length!==1)return;const t=e.touches[0],el=e.target;
   if(!cont.contains(el)||(el.closest&&el.closest(NAOG)))return;
   const c=caretPerto(t.clientX,t.clientY);if(!c)return;
@@ -657,12 +685,12 @@ document.addEventListener('touchend',()=>{if(!gd)return;if(gd.raf)cancelAnimatio
   if(g.modo==='g'&&g.r&&!g.r.collapsed)confirmar(VB(),g.r,g.py)},{passive:true});
 document.addEventListener('touchcancel',()=>{gd=null;prever(null);const cc=VB();if(cc)cc.classList.remove('grf')});
 /* no computador: selecionar com o mouse também grifa */
-document.addEventListener('mouseup',e=>{if(e.target.closest&&e.target.closest('#hlb'))return;setTimeout(()=>{const sel=getSelection(),cont=VB();
-  if(!sel||sel.isCollapsed||!sel.rangeCount||!cont)return;const r=sel.getRangeAt(0);if(!cont.contains(r.commonAncestorContainer)&&!vqDe(r.startContainer))return;
+document.addEventListener('mouseup',e=>{if(e.target.closest&&e.target.closest('#hlb'))return;setTimeout(()=>{const sel=getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount)return;const r=sel.getRangeAt(0);const sn=r.startContainer.nodeType===3?r.startContainer.parentElement:r.startContainer;const cont=sn&&sn.closest(BLOCOS);if(!cont||!vqDe(r.startContainer))return;GCUR=cont;
   palavras(r);confirmar(cont,r,e.clientY)},10)});
 /* tocar num grifo abre as opções; tocar fora fecha */
-document.addEventListener('click',e=>{if(e.target.closest('#hlb'))return;const m=e.target.closest&&e.target.closest('#verses mark.hl');
-  if(m&&getSelection().isCollapsed){const g=m.dataset.g.split('-').map(Number),rg=rangeDe(VB(),g[0],g[1]);balao(g,rg?textoDe(rg):m.textContent,rg?refDe(rg):'',e.clientY);return}
+document.addEventListener('click',e=>{if(e.target.closest('#hlb'))return;const m=e.target.closest&&e.target.closest('#verses mark.hl,.ppass mark.hl');
+  if(m&&getSelection().isCollapsed){GCUR=m.closest(BLOCOS);const g=m.dataset.g.split('-').map(Number),rg=rangeDe(VB(),g[0],g[1]);balao(g,rg?textoDe(rg):m.textContent,rg?refDe(rg):'',e.clientY);return}
   if(!hlb.hidden)esconderB()});
 
 /* ---------- editor: Manhã, Tarde e Noite ---------- */
@@ -694,8 +722,9 @@ const GAL_I='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" r
 function renderPers(){
   const hoje=cur===today(),np=nowPer();
   $('#pers').innerHTML=PER.map(([k,nome,ico,ph])=>`<section class="per" data-p="${k}">
-    <div class="ph"><span class="pi"><svg viewBox="0 0 24 24">${ico}</svg></span><div><b>${nome}</b><span class="hora" data-h="${k}"></span></div>${hoje&&np===k?'<span class="agora">agora</span>':''}</div>
+    <div class="ph"><span class="pi"><svg viewBox="0 0 24 24">${ico}</svg></span><div><b>${nome}</b><span class="hora" data-h="${k}"></span></div>${hoje&&np===k?'<span class="agora">agora</span>':''}<span class="chev pchev"></span></div>
     <textarea class="txt ptxt" data-p="${k}" placeholder="${ph}"></textarea>
+    <div class="ppass" data-pp="${k}"></div>
     <div class="pfot" data-f="${k}"></div>
     <div class="pora col" data-o="${k}"><label>${PRAY_I}Pedido de oração<span class="ptag"></span><span class="chev"></span></label>
       <textarea class="pot" data-p="${k}" rows="2" placeholder="Senhor, eu te peço…"></textarea>
@@ -703,7 +732,11 @@ function renderPers(){
   </section>`).join('');
   for(const [k] of PER){const P=draft.per[k];$(`.ptxt[data-p="${k}"]`).value=P.text;$(`.pot[data-p="${k}"]`).value=P.ora;
     marcarHora(k);marcarOra(k);renderFotos(k);growT($(`.ptxt[data-p="${k}"]`),true)}
+  renderPass();
 }
+/* passagem de cada período, no fim das linhas, em cinza claro */
+function renderPass(){for(const [k] of PER){const el=$(`.ppass[data-pp="${k}"]`);if(!el)continue;const P=VV&&VV.per&&VV.per[k];
+  el.innerHTML=P&&P.text?`<p class="vq">“${versoHTML(P)}”</p><span class="vref">${esc(P.ref)} · ${P.ver||'ARA'}</span>`:'';aplicarEm(el)}}
 function marcarHora(k){const P=draft.per[k],el=$(`.hora[data-h="${k}"]`);if(!el)return;
   if(P.times&&P.times.length){el.classList.remove('vazio');el.innerHTML='✎ escrito às '+P.times.map(esc).join(' <i>·</i> ')}
   else{el.classList.add('vazio');el.textContent='ainda não escrito'}}
@@ -734,7 +767,7 @@ function openDay(d){cur=d;draft=migrar(JSON.parse(JSON.stringify(ENT[d]||blank(d
 function collect(){draft.title=$('#fT').value;draft.grat=$('#fG').value;draft.deus=$('#fD').value;
   for(const [k] of PER){const a=$(`.ptxt[data-p="${k}"]`),b=$(`.pot[data-p="${k}"]`);if(a)draft.per[k].text=a.value;if(b)draft.per[k].ora=b.value}}
 async function persist(){collect();if(!hasContent(draft)){if(ENT[cur]){delete ENT[cur];await DB.del(cur)}return false}
-  draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv,tema:VV.tema};
+  draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv,tema:VV.tema,per:VV.per||{}};
   ENT[cur]=JSON.parse(JSON.stringify(draft));await DB.put(ENT[cur]);renderHero();marcarSemana();return true}
 function marcarSemana(){document.querySelectorAll('#week button').forEach(b=>b.classList.toggle('done',hasContent(ENT[b.dataset.d])))}
 function autosave(){$('#autos').textContent='salvando…';clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await persist();$('#autos').textContent=ok?'salvo automaticamente · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
@@ -747,6 +780,7 @@ $('#pers').addEventListener('input',ev=>{const t=ev.target,k=t.dataset.p;if(!k)r
   carimbar(k);autosave()});
 let fotoAlvo='m';
 $('#pers').addEventListener('click',ev=>{const el=ev.target;
+  const hd=el.closest('.per > .ph');if(hd){const sec=hd.parentElement;const o=sec.classList.toggle('open');if(o)growT(sec.querySelector('.ptxt'),true);return}
   const lb=el.closest('.pora label');if(lb){const box=lb.parentElement;const o=box.classList.toggle('open');if(o)setTimeout(()=>box.querySelector('.pot').focus(),50);return}
   const sw=el.closest('.sw[data-a]');if(sw){const k=sw.dataset.a,P=draft.per[k];collect();P.ans=!P.ans;P.ansAt=P.ans?today():'';marcarOra(k);if(P.ans)toast('Glória a Deus! 🙌');autosave();return}
   const cam=el.closest('[data-cam]');if(cam){fotoAlvo=cam.dataset.cam;$('#inCam').click();return}
@@ -760,7 +794,7 @@ function syncGuides(){[['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g).class
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');$('.tabs').classList.toggle('stuck',h.getBoundingClientRect().bottom<40)},{passive:true});
 /* a etiqueta "agora" acompanha o relógio */
 setInterval(()=>{if(view!=='W'||cur!==today())return;const np=nowPer();document.querySelectorAll('.per').forEach(s=>{const a=s.querySelector('.agora');
-  if(s.dataset.p===np&&!a){const x=document.createElement('span');x.className='agora';x.textContent='agora';s.querySelector('.ph').appendChild(x)}else if(s.dataset.p!==np&&a)a.remove()})},60000);
+  if(s.dataset.p===np&&!a){const x=document.createElement('span');x.className='agora';x.textContent='agora';s.querySelector('.ph').insertBefore(x,s.querySelector('.pchev'))}else if(s.dataset.p!==np&&a)a.remove()})},60000);
 $('#bSave').onclick=async()=>{clearTimeout(saveT);const ok=await persist();toast(ok?'Página guardada':'Escreva algo antes de salvar');if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`};
 $('#sdate').onclick=()=>{const p=$('#pick');p.max=today();p.value=cur;if(p.showPicker)p.showPicker();else p.click()};
 $('#pick').onchange=e=>{if(e.target.value&&e.target.value<=today())openDay(e.target.value)};
@@ -770,7 +804,16 @@ async function addFiles(files){const k=fotoAlvo;for(const f of files){try{draft.
 $('#inCam').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('#inGal').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const M=1400;let w=img.width,h=img.height;const s=Math.min(1,M/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};img.onerror=no;img.src=u})}
-function zoom(src){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${src}">`;z.onclick=()=>z.remove();document.body.appendChild(z)}
+function zoom(src){const z=document.createElement('div');z.className='zoom';
+  z.innerHTML=`<img src="${src}" alt=""><div class="zbar"><button class="zsave">Salvar na galeria</button><button class="zx">Fechar</button></div>`;
+  z.onclick=e=>{if(e.target.closest('.zsave')){salvarFoto(src);return}if(e.target.tagName==='IMG')return;z.remove()};document.body.appendChild(z)}
+/* salvar foto no celular: abre a tela de compartilhar do iPhone, onde aparece "Salvar Imagem" */
+async function salvarFoto(src){const nome='meus-dias-'+cur+'-'+Date.now()%100000+'.jpg';
+  try{const b=await (await fetch(src)).blob();const f=new File([b],nome,{type:b.type||'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=src;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+  toast('Se não salvar, toque e segure na foto e escolha Salvar')}
 
 /* ---------- views ---------- */
 function setView(v){view=v;$('#tW').classList.toggle('on',v==='W');$('#tP').classList.toggle('on',v==='P');$('#vW').classList.toggle('hide',v!=='W');$('#vP').classList.toggle('hide',v!=='P');if(v==='P')renderPages()}
@@ -826,7 +869,8 @@ function periodoHTML(e,k,print){const P=e.per[k];if(!P.text.trim()&&!P.ora.trim(
   const hr=P.times&&P.times.length?`<small>✎ ${P.times.map(esc).join(' · ')}</small>`:'';
   const ora=P.ora.trim()?`<div class="${print?'s':'sec'}"><h4>Pedido de oração${P.ans?' · respondida 🙌':''}</h4><p>${esc(P.ora)}</p></div>`:'';
   const fotos=P.photos.length?`<div class="pics">${P.photos.map(f=>`<img src="${f}">`).join('')}</div>`:'';
-  return `<div class="${print?'pper':'rper'}"><h3>${NOMEP[k]}${hr}</h3>${P.text.trim()?`<div class="${print?'b':'body'}">${esc(P.text)}</div>`:''}${fotos}${ora}</div>`}
+  const ps=e.verses&&e.verses.per&&e.verses.per[k];const pass=ps&&ps.text?`<div class="${print?'pps':'rpass'}">“${versoHTML(ps)}” <small>${esc(ps.ref)} · ${ps.ver||'ARA'}</small></div>`:'';
+  return `<div class="${print?'pper':'rper'}"><h3>${NOMEP[k]}${hr}</h3>${P.text.trim()?`<div class="${print?'b':'body'}">${esc(P.text)}</div>`:''}${pass}${fotos}${ora}</div>`}
 function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${versoHTML(x)}”</p><span class="vref" style="text-align:left">${x.ref} · ${x.ver||'ARA'}</span>`).join('<div style="height:8px"></div>'):'';
   const sec=(t,v)=>v&&v.trim()?`<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
