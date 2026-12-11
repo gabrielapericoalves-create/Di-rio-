@@ -210,7 +210,8 @@ html.dark{--ink0:#e9dfe3;--gray:#a99ea3;--dash:#4f4649;--agora:#5f5659}
 .per .ph{cursor:pointer;user-select:none;-webkit-user-select:none}
 .per .pchev{margin-left:auto;flex:none}.per .agora+.pchev{margin-left:16px}
 .per.open .pchev{transform:rotate(-135deg);margin-top:4px}
-.per .ptxt{display:none}.per.open .ptxt{display:block;animation:fade .3s}
+.per:not(.open) .ptxt{min-height:84px;max-height:84px;overflow:hidden}
+.per:not(.open) .ptxt.mais{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .zoom{flex-direction:column;gap:16px;display:flex;align-items:center;justify-content:center}
 .zoom img{max-height:76vh}
 .zbar{display:flex;gap:10px}
@@ -481,7 +482,11 @@ const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fromIso=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-const today=()=>iso(new Date());
+/* o dia do diário vira às 5h: escrever de madrugada continua na Noite do dia anterior */
+const VIRADA=5;
+const diaLogico=()=>{const d=new Date();if(d.getHours()<VIRADA)d.setDate(d.getDate()-1);d.setHours(12,0,0,0);return d};
+const madrugada=()=>new Date().getHours()<VIRADA;
+const today=()=>iso(diaLogico());
 const LS={get(k,d){try{const v=localStorage.getItem('md_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('md_'+k,JSON.stringify(v))}catch(e){}}};
 const params=new URLSearchParams(location.search);
 
@@ -517,8 +522,8 @@ function coverHTML(n){
 function applyTheme(){document.documentElement.classList.toggle('dark',LS.get('dark',false));document.querySelector('meta[name=theme-color]').content=LS.get('dark',false)?'#2b2729':'#f3e6eb'}
 
 /* ---------- hero ---------- */
-function streak(){let d=new Date(),n=0;if(!hasContent(ENT[iso(d)]))d.setDate(d.getDate()-1);while(hasContent(ENT[iso(d)])){n++;d.setDate(d.getDate()-1)}return n}
-function renderHero(){const d=new Date();$('#hN').textContent=pad(d.getDate());$('#hM').innerHTML=`${MES[d.getMonth()]} ${d.getFullYear()}<em>${SEM[d.getDay()]}</em>`;$('#hS').textContent=streak()}
+function streak(){let d=diaLogico(),n=0;if(!hasContent(ENT[iso(d)]))d.setDate(d.getDate()-1);while(hasContent(ENT[iso(d)])){n++;d.setDate(d.getDate()-1)}return n}
+function renderHero(){const d=diaLogico();$('#hN').textContent=pad(d.getDate());$('#hM').innerHTML=`${MES[d.getMonth()]} ${d.getFullYear()}<em>${SEM[d.getDay()]}${madrugada()?' · madrugada':''}</em>`;$('#hS').textContent=streak()}
 
 /* ---------- verses (Almeida ARA) ---------- */
 function bibleLink(book,ref){const m=ref.match(/(\d+):(\d+)/);return m?`https://www.bible.com/pt/bible/129/${book}.${m[1]}.${m[2]}.NVI`:'https://www.bible.com/pt/bible/129/'+book+'.1.NVI'}
@@ -699,7 +704,7 @@ const PER=[['m','Manhã','<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6V3M5.2 9.2 3
   ['n','Noite','<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/><path d="M17 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>','Senhor, nesta noite…']];
 const NOMEP={m:'Manhã',t:'Tarde',n:'Noite'};
 const PAUSA=30*60*1000; // voltar a escrever depois de 30 min marca um novo horário
-const nowPer=()=>{const h=new Date().getHours();return h<12?'m':h<18?'t':'n'};
+const nowPer=()=>{const h=new Date().getHours();return h<VIRADA?'n':h<12?'m':h<18?'t':'n'};
 const blankP=()=>({text:'',photos:[],ora:'',ans:false,ansAt:'',times:[],last:0});
 function blank(d){return{date:d,title:'',per:{m:blankP(),t:blankP(),n:blankP()},grat:'',deus:''}}
 /* páginas antigas (texto único) passam para a Manhã, sem perder nada */
@@ -711,7 +716,7 @@ const textosDe=e=>PER.map(([k])=>e.per[k].text).join(' ');
 const fotosDe=e=>PER.flatMap(([k])=>e.per[k].photos||[]);
 const oracoesDe=e=>PER.filter(([k])=>(e.per[k].ora||'').trim()).map(([k])=>({e,p:k,P:e.per[k]}));
 function renderWeek(){
-  const c=fromIso(cur), start=new Date(c); start.setDate(c.getDate()-3); const lim=new Date(); lim.setHours(0,0,0,0); lim.setDate(lim.getDate()-6); if(start>lim) start.setTime(lim.getTime());
+  const c=fromIso(cur), start=new Date(c); start.setDate(c.getDate()-3); const lim=diaLogico(); lim.setHours(0,0,0,0); lim.setDate(lim.getDate()-6); if(start>lim) start.setTime(lim.getTime());
   let h='';for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d);const fut=k>today();
     h+=`<button data-d="${k}" class="${k===cur?'sel':''} ${hasContent(ENT[k])?'done':''}" ${fut?'style="opacity:.35"':''}><small>${SEM[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></button>`}
   $('#week').innerHTML=h;$('#week').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.d>today())return toast('Esse dia ainda não chegou');openDay(b.dataset.d)});
@@ -732,8 +737,9 @@ function renderPers(){
   </section>`).join('');
   for(const [k] of PER){const P=draft.per[k];$(`.ptxt[data-p="${k}"]`).value=P.text;$(`.pot[data-p="${k}"]`).value=P.ora;
     marcarHora(k);marcarOra(k);renderFotos(k);growT($(`.ptxt[data-p="${k}"]`),true)}
-  renderPass();
+  renderPass();document.querySelectorAll('.per').forEach(marcarMais);
 }
+function marcarMais(sec){const t=sec.querySelector('.ptxt');if(t)t.classList.toggle('mais',t.scrollHeight>90)}
 /* passagem de cada período, no fim das linhas, em cinza claro */
 function renderPass(){for(const [k] of PER){const el=$(`.ppass[data-pp="${k}"]`);if(!el)continue;const P=VV&&VV.per&&VV.per[k];
   el.innerHTML=P&&P.text?`<p class="vq">“${versoHTML(P)}”</p><span class="vref">${esc(P.ref)} · ${P.ver||'ARA'}</span>`:'';aplicarEm(el)}}
@@ -774,13 +780,15 @@ function autosave(){$('#autos').textContent='salvando…';clearTimeout(saveT);sa
   if(ok&&!$('#state .ok'))$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`},900)}
 ['#fT','#fG','#fD'].forEach(s=>$(s).addEventListener('input',autosave));
 /* digitação e toques dentro dos períodos */
+$('#pers').addEventListener('focusin',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('ptxt')){const sec=t.closest('.per');if(!sec.classList.contains('open')){sec.classList.add('open');growT(t,true)}}});
 $('#pers').addEventListener('input',ev=>{const t=ev.target,k=t.dataset.p;if(!k)return;
   if(t.classList.contains('ptxt')){draft.per[k].text=t.value;growT(t)}
   else if(t.classList.contains('pot')){draft.per[k].ora=t.value;marcarOra(k)}
   carimbar(k);autosave()});
 let fotoAlvo='m';
 $('#pers').addEventListener('click',ev=>{const el=ev.target;
-  const hd=el.closest('.per > .ph');if(hd){const sec=hd.parentElement;const o=sec.classList.toggle('open');if(o)growT(sec.querySelector('.ptxt'),true);return}
+  const hd=el.closest('.per > .ph');if(hd){const sec=hd.parentElement;const o=sec.classList.toggle('open');if(o)growT(sec.querySelector('.ptxt'),true);else marcarMais(sec);return}
+  const tx=el.closest('.ptxt');if(tx){const sec=tx.closest('.per');if(!sec.classList.contains('open')){sec.classList.add('open');growT(tx,true)}return}
   const lb=el.closest('.pora label');if(lb){const box=lb.parentElement;const o=box.classList.toggle('open');if(o)setTimeout(()=>box.querySelector('.pot').focus(),50);return}
   const sw=el.closest('.sw[data-a]');if(sw){const k=sw.dataset.a,P=draft.per[k];collect();P.ans=!P.ans;P.ansAt=P.ans?today():'';marcarOra(k);if(P.ans)toast('Glória a Deus! 🙌');autosave();return}
   const cam=el.closest('[data-cam]');if(cam){fotoAlvo=cam.dataset.cam;$('#inCam').click();return}
@@ -793,7 +801,7 @@ function syncGuides(){[['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g).class
 ['#fG','#fD'].forEach(t=>$(t).addEventListener('input',syncGuides));
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');$('.tabs').classList.toggle('stuck',h.getBoundingClientRect().bottom<40)},{passive:true});
 /* a etiqueta "agora" acompanha o relógio */
-setInterval(()=>{if(view!=='W'||cur!==today())return;const np=nowPer();document.querySelectorAll('.per').forEach(s=>{const a=s.querySelector('.agora');
+let diaVisto=today();setInterval(()=>{renderHero();if(today()!==diaVisto){const era=cur===diaVisto;diaVisto=today();renderHero();if(era&&view==='W'){openDay(today());return}}if(view!=='W'||cur!==today())return;const np=nowPer();document.querySelectorAll('.per').forEach(s=>{const a=s.querySelector('.agora');
   if(s.dataset.p===np&&!a){const x=document.createElement('span');x.className='agora';x.textContent='agora';s.querySelector('.ph').insertBefore(x,s.querySelector('.pchev'))}else if(s.dataset.p!==np&&a)a.remove()})},60000);
 $('#bSave').onclick=async()=>{clearTimeout(saveT);const ok=await persist();toast(ok?'Página guardada':'Escreva algo antes de salvar');if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`};
 $('#sdate').onclick=()=>{const p=$('#pick');p.max=today();p.value=cur;if(p.showPicker)p.showPicker();else p.click()};
