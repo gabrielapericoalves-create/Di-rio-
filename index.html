@@ -158,6 +158,55 @@ html.dark ::highlight(gp){background-color:#433d40}
 #hlb{position:absolute;z-index:70;display:flex;gap:6px;flex-wrap:wrap}
 #hlb button{font:600 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--dark);color:var(--onDark);border:0;border-radius:999px;padding:0 15px;min-height:40px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(50,29,35,.5);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 #hlb button.cl{background:var(--card);color:var(--rose2);border:1px solid var(--roseLine)}
+
+/* ===== folha do dia: Manhã, Tarde e Noite · equilíbrio cinza, rosa e um pouco de preto ===== */
+:root{--rose:#c08a9a;--rose2:#a7707f;--roseSoft:#f6ecef;--roseLine:#e8d5dc;--heroA:#f2e6ea;--heroB:#eeebec;--heroC:#e8e6e7;--line:#ebe8e9;--paperLine:#efecee;
+  --ink0:#2f282b;--gray:#8b8387;--dash:#cfc6ca;--agora:#cdc7ca}
+html.dark{--ink0:#e9dfe3;--gray:#a99ea3;--dash:#4f4649;--agora:#5f5659}
+.hero .brand .s{color:var(--gray)}
+.hero .orn i{background:linear-gradient(90deg,var(--ink0),transparent)!important;opacity:.6}
+.hero .streak b{color:var(--gray)}
+.verses .head i{background:var(--ink0);opacity:.5}
+.tema{color:var(--ink0)}
+.sdate{border-bottom:1px solid var(--ink0)}
+.week .done:after{background:var(--rose)}
+.per{padding:18px 0 16px}
+.per+.per{border-top:1.5px dashed var(--dash)}
+.per .ph{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.per .pi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--ink0);flex:none}
+.per .pi svg{width:16px;height:16px;stroke:var(--ink0);fill:none;stroke-width:1.5;stroke-linecap:round}
+.per[data-p=m] .pi{box-shadow:inset 0 0 0 1px var(--rose2)}.per[data-p=m] .pi svg{stroke:var(--rose2)}
+.per .ph b{display:block;font:400 22px/1 var(--serif);color:var(--ink0)}
+.per .hora{display:block;margin-top:5px;font:600 7.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--rose2)}
+.per .hora i{font-style:normal;color:var(--mute);margin:0 3px}
+.per .hora.vazio{color:var(--mute);font-weight:500}
+.per .agora{margin-left:auto;font:600 8px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--agora)}
+.ptxt{min-height:112px;font-size:16.5px}
+.pfot{display:flex;gap:8px;margin:6px 0 8px;flex-wrap:wrap}
+.pt{width:62px;height:62px;border-radius:14px;background-size:cover;background-position:center;position:relative;box-shadow:0 6px 14px -10px rgba(0,0,0,.5);cursor:pointer}
+.pt button{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;background:rgba(40,30,34,.6);color:#fff;font-size:12px;line-height:20px}
+.pb{width:62px;height:62px;border-radius:14px;border:1.5px dashed var(--roseLine);display:grid;place-items:center}
+.pb svg{width:20px;height:20px;stroke:var(--rose2);fill:none;stroke-width:1.6}
+.pora{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;box-shadow:0 6px 16px -14px rgba(0,0,0,.35)}
+.pora label{display:flex;align-items:center;gap:7px;font:600 8px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--rose2);cursor:pointer;white-space:nowrap;user-select:none;min-height:22px}
+.pora label svg{width:13px;height:13px;stroke:var(--rose2);fill:none;stroke-width:1.6;flex:none}
+.pora .pot{width:100%;border:0;outline:0;background:none;resize:none;font:15.5px/1.45 var(--serif);color:var(--ink2);min-height:44px;margin-top:6px}
+.pora .pot::placeholder{color:var(--mute);font-style:italic}
+.pora.col .pot,.pora.col .ans{display:none}.pora.col.open .pot{display:block;animation:fade .3s}.pora.col.open .ans{display:flex}
+.pora .chev{margin-left:auto}.pora.open .chev{transform:rotate(-135deg);margin-top:4px}
+.ptag{white-space:nowrap;margin-left:8px;font:600 7px var(--sans);letter-spacing:.16em;border-radius:10px;padding:3px 8px;background:var(--roseSoft);color:var(--rose2)}
+.ptag.ok{background:#e8f1eb;color:#5f8d70}html.dark .ptag.ok{background:#26332b;color:#9ccaa9}
+.guides{gap:0;margin-top:4px;border-top:1px solid var(--ink0)}
+.g{background:none;border:0;border-radius:0;padding:14px 2px 6px}
+.g+.g{border-top:1px solid var(--line)}
+.g label{color:var(--rose2)}.g label svg{stroke:var(--rose2)}
+.chev{border-color:var(--ink0)}
+.save{background:var(--ink0);color:var(--bg2);box-shadow:0 12px 22px -12px rgba(40,30,34,.7)}
+.tools{justify-content:flex-end}
+.rper{margin-top:18px;padding-top:14px;border-top:1.5px dashed var(--dash)}
+.rper h3{font:400 22px var(--serif);color:var(--ink0);margin-bottom:6px}
+.rper h3 small{display:block;font:600 7.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--rose2);margin-top:4px}
+.rper .pics{margin-top:10px}
 /* ---------- PAGES ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .stats div{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
@@ -332,6 +381,10 @@ html.dark ::highlight(gp){background-color:#433d40}
   .pp .s{margin-top:12px;border-left:2px solid #ecd3db;padding-left:12px}
   .pp .s h4{font:600 7.5pt var(--sans);letter-spacing:.25em;text-transform:uppercase;color:#b06f87}
   .pp .s p{font-size:12pt;white-space:pre-wrap}
+
+  .pp .pper{margin-top:14px;padding-top:10px;border-top:1px dashed #cfc6ca}
+  .pp .pper h3{font-size:15pt;font-weight:400}
+  .pp .pper h3 small{display:block;font:600 7pt var(--sans);letter-spacing:.2em;color:#a7707f;text-transform:uppercase}
   .pp .pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .pp .pics img{width:48%;border-radius:8px}
 }
@@ -369,17 +422,12 @@ html.dark ::highlight(gp){background-color:#433d40}
       <input type="date" id="pick" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
       <div id="state"></div>
       <input class="ttl" id="fT" placeholder="Título do seu dia…" maxlength="90">
-      <textarea class="txt" id="fX" placeholder="Querido Deus, hoje…"></textarea>
+      <div id="pers"></div>
       <div class="guides">
         <div class="g col" id="gG"><label><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Pelo que sou grata<i class="mk"></i><span class="chev"></span></label><textarea id="fG" rows="2" placeholder="Três motivos de gratidão hoje…"></textarea></div>
-        <div class="g"><label><svg viewBox="0 0 24 24"><path d="M7 21V11l5-8 5 8v10"/><path d="M12 3v18"/></svg>Pedido de oração</label><textarea id="fO" rows="2" placeholder="Senhor, eu te peço…"></textarea>
-          <div class="ans"><button class="sw" id="fA" aria-label="Respondida"></button><span id="fAl">Oração respondida?</span></div></div>
         <div class="g col" id="gD"><label><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>O que Deus falou comigo<i class="mk"></i><span class="chev"></span></label><textarea id="fD" rows="2" placeholder="Uma palavra, um versículo, uma direção…"></textarea></div>
       </div>
-      <div class="photos" id="pics"></div>
       <div class="tools">
-        <button class="tbtn cam" id="bCam"><svg viewBox="0 0 24 24"><path d="M3 8h3.5L8 5.5h8L17.5 8H21v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Foto</button>
-        <button class="tbtn" id="bGal" aria-label="Galeria"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
         <button class="save" id="bSave">Salvar dia</button>
       </div>
       <div class="autos" id="autos"></div>
@@ -424,9 +472,9 @@ const DB={mem:{},db:null,
   async del(k){if(!this.db){delete this.mem[k];return}return new Promise(ok=>{const r=this.tx('readwrite').delete(k);r.onsuccess=r.onerror=()=>ok()})}
 };
 let ENT={}; // date -> entry
-async function loadAll(){(await DB.all()).forEach(e=>ENT[e.date]=e)}
+async function loadAll(){(await DB.all()).forEach(e=>ENT[e.date]=migrar(e))}
 const sorted=()=>Object.values(ENT).filter(hasContent).sort((a,b)=>b.date.localeCompare(a.date));
-function hasContent(e){return e&&((e.title||'').trim()||(e.text||'').trim()||(e.grat||'').trim()||(e.ora||'').trim()||(e.deus||'').trim()||(e.photos||[]).length)}
+function hasContent(e){if(!e)return false;if(!e.per)migrar(e);return !!((e.title||'').trim()||(e.grat||'').trim()||(e.deus||'').trim()||PER.some(([k])=>{const P=e.per[k];return (P.text||'').trim()||(P.ora||'').trim()||(P.photos||[]).length}))}
 
 /* ---------- state ---------- */
 let cur=today(), draft=null, view='W', pmode='list', calM=null, saveT=null;
@@ -546,8 +594,10 @@ const apagarLinha=(g,ln)=>{const cc=VB();const my=(ln.top+ln.bottom)/2;
   let x0=g[0],x1=a;while(x1>x0&&/\s/.test(T[x1-1]))x1--;if(tem(x0,x1))novos.push([x0,x1]);
   let y0=b,y1=g[1];while(y0<y1&&/\s/.test(T[y0]))y0++;if(tem(y0,y1))novos.push([y0,y1]);
   grifos[cur]=(grifos[cur]||[]).filter(x=>!(x[0]===g[0]&&x[1]===g[1])).concat(novos).sort((p,q)=>p[0]-q[0]);salvarG();regrifar();return true};
-function colocarNoDiario(txt,ref){const t=$('#fX');const add=`“${txt}”${ref?` (${ref})`:''}`;
-  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';grow(true);autosave();toast('Colocado no diário')}
+function colocarNoDiario(txt,ref){collect();
+  const k=cur===today()?nowPer():(['n','t','m'].find(x=>draft.per[x].text.trim())||'m');
+  const t=$(`.ptxt[data-p="${k}"]`);const add=`“${txt}”${ref?` (${ref})`:''}`;
+  t.value=(t.value.trim()?t.value.replace(/\s*$/,'')+'\n\n':'')+add+'\n';draft.per[k].text=t.value;growT(t,true);carimbar(k);autosave();toast('Colocado na '+NOMEP[k])}
 const balao=(g,txt,ref,y)=>{const ms=VB().querySelectorAll(`mark.hl[data-g="${g[0]}-${g[1]}"]`);if(!ms.length)return;
   const lns=linhasG(g);let ln=null;if(lns.length>1){ln=y!=null&&lns.find(l=>y>=l.top-4&&y<=l.bottom+4)||lns[lns.length-1]}
   hlb.innerHTML='<button type="button" class="cl" data-a="n">✎ Colocar no diário</button>'+(ln?'<button type="button" data-a="l">Apagar esta linha</button><button type="button" data-a="d">Apagar tudo</button>':'<button type="button" data-a="d">Apagar grifo</button>');
@@ -615,52 +665,108 @@ document.addEventListener('click',e=>{if(e.target.closest('#hlb'))return;const m
   if(m&&getSelection().isCollapsed){const g=m.dataset.g.split('-').map(Number),rg=rangeDe(VB(),g[0],g[1]);balao(g,rg?textoDe(rg):m.textContent,rg?refDe(rg):'',e.clientY);return}
   if(!hlb.hidden)esconderB()});
 
-/* ---------- editor ---------- */
-function blank(d){return{date:d,title:'',text:'',grat:'',ora:'',ans:false,ansAt:'',deus:'',photos:[]}}
+/* ---------- editor: Manhã, Tarde e Noite ---------- */
+const PER=[['m','Manhã','<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6V3M5.2 9.2 3.5 7.5M18.8 9.2l1.7-1.7"/>','Senhor, nesta manhã…'],
+  ['t','Tarde','<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>','Senhor, nesta tarde…'],
+  ['n','Noite','<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/><path d="M17 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>','Senhor, nesta noite…']];
+const NOMEP={m:'Manhã',t:'Tarde',n:'Noite'};
+const PAUSA=30*60*1000; // voltar a escrever depois de 30 min marca um novo horário
+const nowPer=()=>{const h=new Date().getHours();return h<12?'m':h<18?'t':'n'};
+const blankP=()=>({text:'',photos:[],ora:'',ans:false,ansAt:'',times:[],last:0});
+function blank(d){return{date:d,title:'',per:{m:blankP(),t:blankP(),n:blankP()},grat:'',deus:''}}
+/* páginas antigas (texto único) passam para a Manhã, sem perder nada */
+function migrar(e){if(!e)return e;if(!e.per){e.per={m:blankP(),t:blankP(),n:blankP()};const m=e.per.m;
+    m.text=e.text||'';m.photos=e.photos||[];m.ora=e.ora||'';m.ans=!!e.ans;m.ansAt=e.ansAt||'';
+    delete e.text;delete e.photos;delete e.ora;delete e.ans;delete e.ansAt}
+  for(const [k] of PER){e.per[k]=Object.assign(blankP(),e.per[k]||{})}return e}
+const textosDe=e=>PER.map(([k])=>e.per[k].text).join(' ');
+const fotosDe=e=>PER.flatMap(([k])=>e.per[k].photos||[]);
+const oracoesDe=e=>PER.filter(([k])=>(e.per[k].ora||'').trim()).map(([k])=>({e,p:k,P:e.per[k]}));
 function renderWeek(){
   const c=fromIso(cur), start=new Date(c); start.setDate(c.getDate()-3); const lim=new Date(); lim.setHours(0,0,0,0); lim.setDate(lim.getDate()-6); if(start>lim) start.setTime(lim.getTime());
   let h='';for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d);const fut=k>today();
     h+=`<button data-d="${k}" class="${k===cur?'sel':''} ${hasContent(ENT[k])?'done':''}" ${fut?'style="opacity:.35"':''}><small>${SEM[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></button>`}
   $('#week').innerHTML=h;$('#week').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.d>today())return toast('Esse dia ainda não chegou');openDay(b.dataset.d)});
 }
+const PRAY_I='<svg viewBox="0 0 24 24"><path d="M7 21V11l5-8 5 8v10"/><path d="M12 3v18"/></svg>';
+const CAM_I='<svg viewBox="0 0 24 24"><path d="M3 8h3.5L8 5.5h8L17.5 8H21v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+const GAL_I='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+function renderPers(){
+  const hoje=cur===today(),np=nowPer();
+  $('#pers').innerHTML=PER.map(([k,nome,ico,ph])=>`<section class="per" data-p="${k}">
+    <div class="ph"><span class="pi"><svg viewBox="0 0 24 24">${ico}</svg></span><div><b>${nome}</b><span class="hora" data-h="${k}"></span></div>${hoje&&np===k?'<span class="agora">agora</span>':''}</div>
+    <textarea class="txt ptxt" data-p="${k}" placeholder="${ph}"></textarea>
+    <div class="pfot" data-f="${k}"></div>
+    <div class="pora col" data-o="${k}"><label>${PRAY_I}Pedido de oração<span class="ptag"></span><span class="chev"></span></label>
+      <textarea class="pot" data-p="${k}" rows="2" placeholder="Senhor, eu te peço…"></textarea>
+      <div class="ans"><button class="sw" data-a="${k}" aria-label="Oração respondida"></button><span class="ansl"></span></div></div>
+  </section>`).join('');
+  for(const [k] of PER){const P=draft.per[k];$(`.ptxt[data-p="${k}"]`).value=P.text;$(`.pot[data-p="${k}"]`).value=P.ora;
+    marcarHora(k);marcarOra(k);renderFotos(k);growT($(`.ptxt[data-p="${k}"]`),true)}
+}
+function marcarHora(k){const P=draft.per[k],el=$(`.hora[data-h="${k}"]`);if(!el)return;
+  if(P.times&&P.times.length){el.classList.remove('vazio');el.innerHTML='✎ escrito às '+P.times.map(esc).join(' <i>·</i> ')}
+  else{el.classList.add('vazio');el.textContent='ainda não escrito'}}
+function marcarOra(k){const P=draft.per[k],box=$(`.pora[data-o="${k}"]`);if(!box)return;const tg=box.querySelector('.ptag');
+  const tem=(P.ora||'').trim();tg.className='ptag'+(tem?(P.ans?' ok':''):' hide');tg.textContent=tem?(P.ans?'Respondida':'Em oração'):'';
+  box.querySelector('.sw').classList.toggle('on',!!P.ans);
+  box.querySelector('.ansl').textContent=P.ans?('Respondida'+(P.ansAt?' em '+fromIso(P.ansAt).toLocaleDateString('pt-BR'):'')+' 🙌'):'Oração respondida?'}
+function renderFotos(k){const P=draft.per[k],el=$(`.pfot[data-f="${k}"]`);if(!el)return;
+  el.innerHTML=P.photos.map((f,i)=>`<div class="pt" style="background-image:url(${f})" data-i="${i}"><button data-x="${i}" aria-label="Apagar foto">×</button></div>`).join('')+
+    `<button class="pb" data-cam="${k}" aria-label="Tirar foto">${CAM_I}</button><button class="pb" data-gal="${k}" aria-label="Escolher da galeria">${GAL_I}</button>`}
+function carimbar(k){const P=draft.per[k],agora=Date.now();
+  if(!P.last||agora-P.last>=PAUSA){P.times=(P.times||[]).concat([new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})]);marcarHora(k)}
+  P.last=agora}
 function renderEditor(){
   const d=fromIso(cur); const e=draft;
   $('#sdate').innerHTML=`<div class="d">${pad(d.getDate())}</div><div><div class="m">${MES[d.getMonth()]} · ${d.getFullYear()}</div><div class="w">${SEM[d.getDay()]}</div></div><span class="chg">Trocar dia</span>`;
   const done=hasContent(ENT[cur]);
   $('#state').innerHTML=done?`<span class="state ok">✓ Dia já escrito · editando</span>`:`<span class="state new">✎ Nova página</span>`;
-  $('#fT').value=e.title;$('#fX').value=e.text;$('#fG').value=e.grat;$('#fO').value=e.ora;$('#fD').value=e.deus;
-  $('#fA').classList.toggle('on',!!e.ans);$('#fAl').textContent=e.ans?('Respondida'+(e.ansAt?' em '+fromIso(e.ansAt).toLocaleDateString('pt-BR'):'')+' 🙌'):'Oração respondida?';
-  renderPics();renderWeek();grow(true);document.querySelectorAll('.g.col').forEach(g=>g.classList.remove('open'));syncGuides();
+  $('#fT').value=e.title;$('#fG').value=e.grat;$('#fD').value=e.deus;
+  renderPers();renderWeek();document.querySelectorAll('.g.col').forEach(g=>g.classList.remove('open'));syncGuides();
 }
-function renderPics(){$('#pics').innerHTML=draft.photos.map((p,i)=>`<div class="ph" style="background-image:url(${p})" data-i="${i}"><button data-x="${i}">×</button></div>`).join('');
-  $('#pics').querySelectorAll('.ph').forEach(el=>el.onclick=ev=>{if(ev.target.dataset.x!=null){draft.photos.splice(+ev.target.dataset.x,1);renderPics();autosave();return}zoom(draft.photos[+el.dataset.i])})}
 /* a caixa só cresce enquanto escreve (encolher no meio da digitação faz o iPhone pular a tela) */
-function grow(full){const t=$('#fX');const y=window.scrollY;
-  if(full){t.style.height='auto';t.style.height=Math.max(200,t.scrollHeight+4)+'px'}
+function growT(t,full){if(!t)return;const y=window.scrollY;
+  if(full){t.style.height='auto';t.style.height=Math.max(112,t.scrollHeight+4)+'px'}
   else if(t.scrollHeight>t.clientHeight){t.style.height=(t.scrollHeight+28)+'px'}
   if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y)}
-function openDay(d){cur=d;draft=JSON.parse(JSON.stringify(ENT[d]||blank(d)));renderEditor();renderVerses();setView('W');window.scrollTo({top:0,behavior:'smooth'})}
-function collect(){draft.title=$('#fT').value;draft.text=$('#fX').value;draft.grat=$('#fG').value;draft.ora=$('#fO').value;draft.deus=$('#fD').value}
+function openDay(d){cur=d;draft=migrar(JSON.parse(JSON.stringify(ENT[d]||blank(d))));renderEditor();renderVerses();setView('W');window.scrollTo({top:0,behavior:'smooth'})}
+function collect(){draft.title=$('#fT').value;draft.grat=$('#fG').value;draft.deus=$('#fD').value;
+  for(const [k] of PER){const a=$(`.ptxt[data-p="${k}"]`),b=$(`.pot[data-p="${k}"]`);if(a)draft.per[k].text=a.value;if(b)draft.per[k].ora=b.value}}
 async function persist(){collect();if(!hasContent(draft)){if(ENT[cur]){delete ENT[cur];await DB.del(cur)}return false}
   draft.updated=Date.now();if(VV&&(VV.sl?.text||VV.pv?.text))draft.verses={sl:VV.sl,pv:VV.pv,tema:VV.tema};
   ENT[cur]=JSON.parse(JSON.stringify(draft));await DB.put(ENT[cur]);renderHero();marcarSemana();return true}
 function marcarSemana(){document.querySelectorAll('#week button').forEach(b=>b.classList.toggle('done',hasContent(ENT[b.dataset.d])))}
 function autosave(){$('#autos').textContent='salvando…';clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await persist();$('#autos').textContent=ok?'salvo automaticamente · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
   if(ok&&!$('#state .ok'))$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`},900)}
-['#fT','#fX','#fG','#fO','#fD'].forEach(s=>$(s).addEventListener('input',()=>{if(s==='#fX')grow();autosave()}));
-
+['#fT','#fG','#fD'].forEach(s=>$(s).addEventListener('input',autosave));
+/* digitação e toques dentro dos períodos */
+$('#pers').addEventListener('input',ev=>{const t=ev.target,k=t.dataset.p;if(!k)return;
+  if(t.classList.contains('ptxt')){draft.per[k].text=t.value;growT(t)}
+  else if(t.classList.contains('pot')){draft.per[k].ora=t.value;marcarOra(k)}
+  carimbar(k);autosave()});
+let fotoAlvo='m';
+$('#pers').addEventListener('click',ev=>{const el=ev.target;
+  const lb=el.closest('.pora label');if(lb){const box=lb.parentElement;const o=box.classList.toggle('open');if(o)setTimeout(()=>box.querySelector('.pot').focus(),50);return}
+  const sw=el.closest('.sw[data-a]');if(sw){const k=sw.dataset.a,P=draft.per[k];collect();P.ans=!P.ans;P.ansAt=P.ans?today():'';marcarOra(k);if(P.ans)toast('Glória a Deus! 🙌');autosave();return}
+  const cam=el.closest('[data-cam]');if(cam){fotoAlvo=cam.dataset.cam;$('#inCam').click();return}
+  const gal=el.closest('[data-gal]');if(gal){fotoAlvo=gal.dataset.gal;$('#inGal').click();return}
+  const pt=el.closest('.pt');if(pt){const k=pt.parentElement.dataset.f;
+    if(el.dataset.x!=null){draft.per[k].photos.splice(+el.dataset.x,1);renderFotos(k);autosave();return}
+    zoom(draft.per[k].photos[+pt.dataset.i])}});
 function syncGuides(){[['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g).classList.toggle('has',!!$(t).value.trim())})}
 [['#gG','#fG'],['#gD','#fD']].forEach(([g,t])=>{$(g+' label').onclick=()=>{const o=$(g).classList.toggle('open');if(o)setTimeout(()=>$(t).focus(),50)}});
 ['#fG','#fD'].forEach(t=>$(t).addEventListener('input',syncGuides));
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');$('.tabs').classList.toggle('stuck',h.getBoundingClientRect().bottom<40)},{passive:true});
-$('#fA').onclick=()=>{collect();draft.ans=!draft.ans;draft.ansAt=draft.ans?today():'';$('#fA').classList.toggle('on',draft.ans);$('#fAl').textContent=draft.ans?('Respondida em '+fromIso(draft.ansAt).toLocaleDateString('pt-BR')+' 🙌'):'Oração respondida?';autosave()};
+/* a etiqueta "agora" acompanha o relógio */
+setInterval(()=>{if(view!=='W'||cur!==today())return;const np=nowPer();document.querySelectorAll('.per').forEach(s=>{const a=s.querySelector('.agora');
+  if(s.dataset.p===np&&!a){const x=document.createElement('span');x.className='agora';x.textContent='agora';s.querySelector('.ph').appendChild(x)}else if(s.dataset.p!==np&&a)a.remove()})},60000);
 $('#bSave').onclick=async()=>{clearTimeout(saveT);const ok=await persist();toast(ok?'Página guardada':'Escreva algo antes de salvar');if(ok)$('#state').innerHTML=`<span class="state ok">✓ Dia já escrito · editando</span>`};
 $('#sdate').onclick=()=>{const p=$('#pick');p.max=today();p.value=cur;if(p.showPicker)p.showPicker();else p.click()};
 $('#pick').onchange=e=>{if(e.target.value&&e.target.value<=today())openDay(e.target.value)};
 
 /* photos */
-$('#bCam').onclick=()=>$('#inCam').click();$('#bGal').onclick=()=>$('#inGal').click();
-async function addFiles(files){for(const f of files){try{draft.photos.push(await shrink(f))}catch(e){}}renderPics();autosave()}
+async function addFiles(files){const k=fotoAlvo;for(const f of files){try{draft.per[k].photos.push(await shrink(f))}catch(e){}}renderFotos(k);carimbar(k);autosave()}
 $('#inCam').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('#inGal').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const M=1400;let w=img.width,h=img.height;const s=Math.min(1,M/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};img.onerror=no;img.src=u})}
@@ -673,19 +779,22 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{pmode=b.datas
 $('#q').oninput=()=>renderPages();
 
 function renderPages(){
-  const all=sorted();const ph=all.reduce((s,e)=>s+(e.photos||[]).length,0);const ans=all.filter(e=>e.ans).length;
+  const all=sorted();const ph=all.reduce((s,e)=>s+fotosDe(e).length,0);const ans=all.reduce((s,e)=>s+oracoesDe(e).filter(o=>o.P.ans).length,0);
   $('#stats').innerHTML=`<div><b>${all.length}</b><span>páginas</span></div><div><b>${streak()}</b><span>seguidos</span></div><div><b>${ph}</b><span>fotos</span></div><div><b>${ans}</b><span>respondidas</span></div>`;
   const q=$('#q').value.trim().toLowerCase();
-  const list=q?all.filter(e=>[e.title,e.text,e.grat,e.ora,e.deus].join(' ').toLowerCase().includes(q)):all;
+  const list=q?all.filter(e=>[e.title,textosDe(e),PER.map(([k])=>e.per[k].ora).join(' '),e.grat,e.deus].join(' ').toLowerCase().includes(q)):all;
   $('.search').classList.toggle('hide',pmode==='cal');
   if(pmode==='cal')return renderCal();
   if(pmode==='pray')return renderPray(list);
   if(!list.length){$('#pBody').innerHTML=`<div class="empty"><img src="icon-192.png"><br>${q?'Nada encontrado para “'+esc(q)+'”.':'Sua caminhada começa hoje.<br>Escreva a primeira página.'}</div>`;return}
   let h='<div class="tl">',lastM='';const cnt={};list.forEach(e=>{const k=e.date.slice(0,7);cnt[k]=(cnt[k]||0)+1});
-  for(const e of list){const d=fromIso(e.date);const mk=e.date.slice(0,7);
+  for(const e of list){const d=fromIso(e.date);const mk=e.date.slice(0,7);const fs=fotosDe(e),os=oracoesDe(e);
+    const ex=(PER.map(([k])=>e.per[k].text).find(t=>t.trim())||'');
+    const pers=PER.filter(([k])=>e.per[k].text.trim()).map(([,n])=>n).join(' · ');
     if(mk!==lastM){lastM=mk;h+=`<div class="mh"><span>${MES[d.getMonth()]} ${d.getFullYear()}</span><em>${cnt[mk]} ${cnt[mk]>1?'dias escritos':'dia escrito'}</em></div>`}
-    const tags=[(e.photos||[]).length?`<span class="tag">📷 ${e.photos.length}</span>`:'',e.ora?(e.ans?'<span class="tag ok">Oração respondida</span>':'<span class="tag">Em oração</span>'):'',e.grat?'<span class="tag">Gratidão</span>':''].join('');
-    h+=`<button class="it" data-d="${e.date}"><div class="dd"><b>${pad(d.getDate())}</b><i>${MES[d.getMonth()].slice(0,3)}</i></div><div class="bd"><div class="h">${pad(d.getDate())} de ${MES[d.getMonth()]} de ${d.getFullYear()} · ${SEM[d.getDay()].split('-')[0]}</div><div class="tt">${esc(e.title)||'<i style="font-weight:400;color:var(--mute)">Sem título</i>'}</div><div class="ex">${esc(e.text)}</div><div class="tags">${tags}</div></div>${(e.photos||[]).length?`<div class="th" style="background-image:url(${e.photos[0]})"></div>`:''}</button>`}
+    const pend=os.filter(o=>!o.P.ans).length;
+    const tags=[fs.length?`<span class="tag">📷 ${fs.length}</span>`:'',os.length?(pend?`<span class="tag">Em oração${pend>1?' · '+pend:''}</span>`:'<span class="tag ok">Oração respondida</span>'):'',e.grat?'<span class="tag">Gratidão</span>':''].join('');
+    h+=`<button class="it" data-d="${e.date}"><div class="dd"><b>${pad(d.getDate())}</b><i>${MES[d.getMonth()].slice(0,3)}</i></div><div class="bd"><div class="h">${pad(d.getDate())} de ${MES[d.getMonth()]} de ${d.getFullYear()}${pers?' · '+pers:''}</div><div class="tt">${esc(e.title)||'<i style="font-weight:400;color:var(--mute)">Sem título</i>'}</div><div class="ex">${esc(ex)}</div><div class="tags">${tags}</div></div>${fs.length?`<div class="th" style="background-image:url(${fs[0]})"></div>`:''}</button>`}
   $('#pBody').innerHTML=h+'</div>';
   $('#pBody').querySelectorAll('.it').forEach(b=>b.onclick=()=>reader(b.dataset.d));
 }
@@ -694,31 +803,36 @@ function renderCal(){
   const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
   let h=`<div class="cal"><div class="nav"><button id="cP">‹</button><span>${MES[m]} ${y}</span><button id="cN">›</button></div><div class="grid">`+['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<div class="wd">${x}</div>`).join('');
   for(let i=0;i<first;i++)h+='<div></div>';
-  let w=0;for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;const e=ENT[k];const has=hasContent(e);if(has)w++;h+=`<button class="dy ${has?'w':''} ${k===today()?'td':''} ${has&&e.ora?'pr':''}" data-d="${k}">${d}</button>`}
+  let w=0;for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;const e=ENT[k];const has=hasContent(e);if(has)w++;h+=`<button class="dy ${has?'w':''} ${k===today()?'td':''} ${has&&oracoesDe(e).length?'pr':''}" data-d="${k}">${d}</button>`}
   h+=`</div><div class="leg"><span><i></i>dia escrito</span><span>• com oração</span><span>${w} de ${n} dias</span></div></div>`;
   $('#pBody').innerHTML=h;
   $('#cP').onclick=()=>{calM=new Date(y,m-1,1);renderCal()};$('#cN').onclick=()=>{calM=new Date(y,m+1,1);renderCal()};
   $('#pBody').querySelectorAll('.dy').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(hasContent(ENT[k]))reader(k);else if(k<=today())openDay(k);else toast('Esse dia ainda não chegou')});
 }
 function renderPray(list){
-  const pr=list.filter(e=>(e.ora||'').trim());
-  if(!pr.length){$('#pBody').innerHTML='<div class="empty">Nenhum pedido de oração ainda.<br>Escreva no campo “Pedido de oração” do seu dia.</div>';return}
-  const pend=pr.filter(e=>!e.ans),done=pr.filter(e=>e.ans);
-  const card=e=>{const d=fromIso(e.date);return`<div class="pr"><div class="h"><span class="k">${pad(d.getDate())} ${MES[d.getMonth()].slice(0,3)} ${d.getFullYear()}</span>${e.ans?'<span class="tag ok">Respondida'+(e.ansAt?' · '+fromIso(e.ansAt).toLocaleDateString('pt-BR'):'')+'</span>':'<span class="tag">Em oração</span>'}</div><p>${esc(e.ora)}</p><div class="row"><button class="pbtn" data-o="${e.date}">Abrir página</button><button class="pbtn ${e.ans?'':'ok'}" data-a="${e.date}">${e.ans?'Desmarcar':'✓ Deus respondeu'}</button></div></div>`};
+  const pr=list.flatMap(oracoesDe);
+  if(!pr.length){$('#pBody').innerHTML='<div class="empty">Nenhum pedido de oração ainda.<br>Escreva no “Pedido de oração” da manhã, da tarde ou da noite.</div>';return}
+  const pend=pr.filter(o=>!o.P.ans),done=pr.filter(o=>o.P.ans);
+  const card=({e,p,P})=>{const d=fromIso(e.date);return`<div class="pr"><div class="h"><span class="k">${NOMEP[p]} · ${d.getDate()} de ${MES[d.getMonth()].toLowerCase()}</span>${P.ans?'<span class="tag ok">Respondida'+(P.ansAt?' · '+fromIso(P.ansAt).toLocaleDateString('pt-BR'):'')+'</span>':'<span class="tag">Em oração</span>'}</div><p>${esc(P.ora)}</p><div class="row"><button class="pbtn" data-o="${e.date}">Abrir página</button><button class="pbtn ${P.ans?'':'ok'}" data-a="${e.date}|${p}">${P.ans?'Desmarcar':'✓ Deus respondeu'}</button></div></div>`};
   $('#pBody').innerHTML=(pend.length?`<div class="mh" style="margin-left:0"><span>Em oração</span><em>${pend.length}</em></div>`+pend.map(card).join(''):'')+(done.length?`<div class="mh" style="margin-left:0;margin-top:18px"><span>Respondidas</span><em>${done.length}</em></div>`+done.map(card).join(''):'');
   $('#pBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>reader(b.dataset.o));
-  $('#pBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const e=ENT[b.dataset.a];e.ans=!e.ans;e.ansAt=e.ans?today():'';await DB.put(e);if(e.date===cur){draft.ans=e.ans;draft.ansAt=e.ansAt;renderEditor()}if(e.ans)toast('Glória a Deus! 🙌');renderPages()});
+  $('#pBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const [dt,p]=b.dataset.a.split('|');const e=ENT[dt],P=e.per[p];P.ans=!P.ans;P.ansAt=P.ans?today():'';await DB.put(e);
+    if(dt===cur){draft.per[p].ans=P.ans;draft.per[p].ansAt=P.ansAt;marcarOra(p)}if(P.ans)toast('Glória a Deus! 🙌');renderPages()});
 }
 
 /* ---------- reader ---------- */
 function modal(html,cls){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md ${cls||''}"><div class="grab"></div>${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+function periodoHTML(e,k,print){const P=e.per[k];if(!P.text.trim()&&!P.ora.trim()&&!P.photos.length)return'';
+  const hr=P.times&&P.times.length?`<small>✎ ${P.times.map(esc).join(' · ')}</small>`:'';
+  const ora=P.ora.trim()?`<div class="${print?'s':'sec'}"><h4>Pedido de oração${P.ans?' · respondida 🙌':''}</h4><p>${esc(P.ora)}</p></div>`:'';
+  const fotos=P.photos.length?`<div class="pics">${P.photos.map(f=>`<img src="${f}">`).join('')}</div>`:'';
+  return `<div class="${print?'pper':'rper'}"><h3>${NOMEP[k]}${hr}</h3>${P.text.trim()?`<div class="${print?'b':'body'}">${esc(P.text)}</div>`:''}${fotos}${ora}</div>`}
 function reader(k){const e=ENT[k];if(!e)return;const d=fromIso(k);
   const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`<p style="font-style:italic">“${versoHTML(x)}”</p><span class="vref" style="text-align:left">${x.ref} · ${x.ver||'ARA'}</span>`).join('<div style="height:8px"></div>'):'';
   const sec=(t,v)=>v&&v.trim()?`<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
   const o=modal(`<div class="rd"><div class="dt"><b>${pad(d.getDate())}</b><span>${MES[d.getMonth()]} · ${d.getFullYear()}</span><em>${SEM[d.getDay()]}</em></div>
-   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="sec"><h4>Versículos do dia${e.verses.tema?' · '+esc(e.verses.tema):''}</h4>${vv}</div><div style="height:14px"></div>`:''}
-   <div class="body">${esc(e.text)}</div>${sec('Pelo que sou grata',e.grat)}${sec('Pedido de oração'+(e.ans?' · respondida 🙌':''),e.ora)}${sec('O que Deus falou comigo',e.deus)}
-   ${(e.photos||[]).length?`<div class="pics">${e.photos.map(p=>`<img src="${p}">`).join('')}</div>`:''}
+   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="sec"><h4>Versículos do dia${e.verses.tema?' · '+esc(e.verses.tema):''}</h4>${vv}</div>`:''}
+   ${PER.map(([p])=>periodoHTML(e,p)).join('')}${sec('Pelo que sou grata',e.grat)}${sec('O que Deus falou comigo',e.deus)}
    <div class="acts"><button class="pri" id="rE">Editar</button><button id="rP">PDF</button><button class="del" id="rD">Excluir</button></div></div>`);
   o.querySelectorAll('.pics img').forEach(i=>i.onclick=()=>zoom(i.src));
   o.querySelector('#rE').onclick=()=>{o.remove();openDay(k)};
@@ -731,8 +845,7 @@ function printEntries(list){if(!list.length)return toast('Nenhuma página nesse 
   $('#print').innerHTML=list.map(e=>{const d=fromIso(e.date);const s=(t,v)=>v&&v.trim()?`<div class="s"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
    const vv=e.verses?[e.verses.sl,e.verses.pv].filter(x=>x&&x.text).map(x=>`“${versoHTML(x)}” <small>${x.ref} · ${x.ver||'ARA'}</small>`).join('<br>'):'';
    return `<section class="pp"><div class="hd"><span>Meus Dias em Jesus · a caminhada</span><img src="icon-192.png"></div><div class="dd">${pad(d.getDate())}</div><div class="mm">${MES[d.getMonth()]} · ${d.getFullYear()} · ${SEM[d.getDay()]}</div>
-   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="vv">${vv}</div>`:''}<div class="b">${esc(e.text)}</div>${s('Pelo que sou grata',e.grat)}${s('Pedido de oração'+(e.ans?' · respondida':''),e.ora)}${s('O que Deus falou comigo',e.deus)}
-   ${(e.photos||[]).length?`<div class="pics">${e.photos.map(p=>`<img src="${p}">`).join('')}</div>`:''}</section>`}).join('');
+   ${e.title?`<h2>${esc(e.title)}</h2>`:''}${vv?`<div class="vv">${vv}</div>`:''}${PER.map(([p])=>periodoHTML(e,p,true)).join('')}${s('Pelo que sou grata',e.grat)}${s('O que Deus falou comigo',e.deus)}</section>`}).join('');
   setTimeout(()=>window.print(),300)}
 
 /* ---------- settings ---------- */
@@ -758,7 +871,7 @@ function settings(){
   o.querySelector('#sPdf').onclick=()=>{const m=o.querySelector('#sM').value;printEntries(sorted().filter(e=>e.date.startsWith(m)).reverse())};
   o.querySelector('#sExp').onclick=()=>{const b=new Blob([JSON.stringify({app:'meus-dias-em-jesus',v:2,entries:Object.values(ENT),grifos})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meus-dias-backup-'+today()+'.json';a.click();toast('Cópia salva')};
   o.querySelector('#sImp').onclick=()=>o.querySelector('#sFile').click();
-  o.querySelector('#sFile').onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());let n=0;for(const e of j.entries||[]){if(e.date){ENT[e.date]=e;await DB.put(e);n++}}if(j.grifos){Object.assign(grifos,j.grifos);salvarG()}toast(n+' páginas restauradas');renderHero();openDay(cur)}catch(e){toast('Arquivo inválido')}};
+  o.querySelector('#sFile').onchange=async ev=>{try{const j=JSON.parse(await ev.target.files[0].text());let n=0;for(const e of j.entries||[]){if(e.date){ENT[e.date]=migrar(e);await DB.put(e);n++}}if(j.grifos){Object.assign(grifos,j.grifos);salvarG()}toast(n+' páginas restauradas');renderHero();openDay(cur)}catch(e){toast('Arquivo inválido')}};
 }
 $('#btnSet').onclick=settings;
 $('#btnTheme').onclick=()=>{LS.set('dark',!LS.get('dark',false));applyTheme()};
@@ -791,19 +904,16 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
   if(LS.get('pin',''))lockScreen('open');
   await DB.open();await loadAll();
   if(params.get('demo')&&!sorted().length)await demo();
-  draft=JSON.parse(JSON.stringify(ENT[cur]||blank(cur)));
+  draft=migrar(JSON.parse(JSON.stringify(ENT[cur]||blank(cur))));
   renderHero();renderEditor();renderVerses();
   if(params.get('view')==='P'){pmode=params.get('m')||'list';document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.m===pmode));setView('P')}
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 
 /* exemplo para pré-visualização (?demo=1) */
-async function demo(){const t=new Date();const mk=(o,t2,tx,g,or,ans)=>{const d=new Date(t);d.setDate(t.getDate()-o);return{date:iso(d),title:t2,text:tx,grat:g,ora:or,ans:!!ans,ansAt:ans?iso(d):'',deus:'',photos:[]}};
-  const L=[mk(0,'Gratidão no silêncio da manhã','Hoje acordei com o coração cheio de gratidão. Senti a presença de Deus no silêncio da manhã, enquanto o café esfriava sobre a mesa. Entreguei a Ele as preocupações da semana e escolhi confiar.','A saúde da minha família, o sol depois da chuva, uma conversa sincera.','Sabedoria para as decisões do trabalho.'),
-   mk(1,'Ele endireita os meus caminhos','Li Provérbios e fiquei pensando em quantas vezes tentei controlar tudo sozinha.','','Pela minha mãe.',1),
-   mk(2,'Uma oração pela minha família','Orei por cada um pelo nome.','Minha casa.',''),
-   mk(4,'Culto de domingo — anotações','A palavra foi sobre perseverança na caminhada.','',''),
-   mk(10,'Recomeços','Cada dia é uma nova página.','','')];
+async function demo(){const t=new Date();const mk=(o,t2,tx,g,or,ans)=>{const d=new Date(t);d.setDate(t.getDate()-o);const e=blank(iso(d));e.title=t2;e.grat=g;Object.assign(e.per.m,{text:tx,ora:or,ans:!!ans,ansAt:ans?iso(d):'',times:['07:40']});return e};
+  const L=[mk(0,'Gratidão no silêncio da manhã','Hoje acordei com o coração cheio de gratidão.','A saúde da minha família.','Sabedoria para as decisões do trabalho.'),
+   mk(1,'Ele endireita os meus caminhos','Li Provérbios e fiquei pensando.','','Pela minha mãe.',1),mk(3,'Culto de domingo','A palavra foi sobre perseverança.','','')];
   for(const e of L){ENT[e.date]=e;await DB.put(e)}}
 </script>
 </body>
